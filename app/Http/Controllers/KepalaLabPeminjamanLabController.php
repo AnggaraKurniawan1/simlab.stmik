@@ -25,6 +25,12 @@ class KepalaLabPeminjamanLabController extends Controller
 
     public function setujui(\Illuminate\Http\Request $request, PeminjamanLab $peminjaman)
     {
+        if ($peminjaman->status !== 'diverifikasi') {
+            return back()->withErrors([
+                'status' => 'Peminjaman lab harus diverifikasi admin terlebih dahulu.',
+            ]);
+        }
+
         $peminjaman->update(['status' => 'disetujui']);
         
         return back()->with('success', 'Peminjaman disetujui.');

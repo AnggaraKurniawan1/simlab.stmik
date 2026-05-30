@@ -39,6 +39,12 @@ class KepalaLabIzinPenelitianController extends Controller
 
     public function setujui(Request $request, IzinPenelitian $izin)
     {
+        if ($izin->status !== 'diverifikasi') {
+            return back()->withErrors([
+                'status' => 'Izin penelitian harus diverifikasi admin terlebih dahulu.',
+            ]);
+        }
+
         $izin->update(['status' => 'disetujui', 'tanggal_disetujui' => today()]);
         
         return back()->with('success', 'Izin penelitian disetujui.');

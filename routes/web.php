@@ -27,7 +27,6 @@ use App\Http\Controllers\PeminjamanLabController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\SertifikatController;
 use App\Http\Controllers\StoredFileController;
-use App\Http\Controllers\InertiaDemoController;
 use Illuminate\Support\Facades\Route;
 
 use Inertia\Inertia;
@@ -107,6 +106,8 @@ Route::middleware(['auth', 'verified', 'role:dosen'])->prefix('dosen')->name('do
     Route::get('/peminjaman-lab/buat', [DosenPeminjamanLabController::class, 'create'])->name('peminjaman-lab.create');
     Route::post('/peminjaman-lab', [DosenPeminjamanLabController::class, 'store'])->name('peminjaman-lab.store');
     Route::get('/peminjaman-lab/{peminjaman}', [DosenPeminjamanLabController::class, 'show'])->name('peminjaman-lab.show');
+    Route::get('/peminjaman-lab/{peminjaman}/cetak-bukti-pinjam', [DosenPeminjamanLabController::class, 'cetakBuktiPinjam'])->name('peminjaman-lab.cetak-bukti-pinjam');
+    Route::get('/peminjaman-lab/{peminjaman}/cetak-bukti-kembali', [DosenPeminjamanLabController::class, 'cetakBuktiKembali'])->name('peminjaman-lab.cetak-bukti-kembali');
     Route::patch('/peminjaman-lab/{peminjaman}/kembalikan', [DosenPeminjamanLabController::class, 'kembalikan'])->name('peminjaman-lab.kembalikan');
     Route::get('/modul', [DosenModulController::class, 'index'])->name('modul.index');
     Route::post('/modul', [DosenModulController::class, 'store'])->name('modul.store');
@@ -172,7 +173,8 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
 
 // ─── BERITA (admin + kepala_lab) ─────────────────────────────
 Route::middleware(['auth', 'verified', 'role:admin,kepala_lab'])->prefix('admin')->name('admin.')->group(function () {
-    Route::resource('/berita', AdminBeritaController::class);
+    Route::resource('/berita', AdminBeritaController::class)
+        ->parameters(['berita' => 'berita']);
 });
 
 // ─── STRUKTUR ORGANISASI (admin + kepala_lab) ────────────────
@@ -213,13 +215,6 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__ . '/auth.php';
-
-// ─── INERTIA DEMO (isolated – does not affect SPA) ───────────
-// Blade: resources/views/inertia-app.blade.php
-// Page:  resources/js/Pages/InertiaDemo.vue
-Route::get('/inertia-demo', [InertiaDemoController::class, 'index'])
-    ->middleware(['web'])
-    ->name('inertia.demo');
 
 // ─── FALLBACK ROUTE ─────────────────────────────────────
 Route::fallback(function () {

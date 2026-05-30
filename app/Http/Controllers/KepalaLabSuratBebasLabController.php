@@ -26,6 +26,12 @@ class KepalaLabSuratBebasLabController extends Controller
 
     public function setujui(\Illuminate\Http\Request $request, SuratBebasLab $surat)
     {
+        if ($surat->status !== 'diverifikasi') {
+            return back()->withErrors([
+                'status' => 'Surat bebas lab harus diverifikasi admin terlebih dahulu.',
+            ]);
+        }
+
         $surat->update(['status' => 'disetujui', 'tanggal_disetujui' => today()]);
         
         return back()->with('success', 'Surat bebas lab disetujui.');

@@ -1,11 +1,8 @@
 /**
  * inertia-app.js
  * 
- * Entry point TERPISAH untuk halaman Inertia.
- * File ini TIDAK mengganggu app.js (SPA Vue Router + Pinia) yang sudah ada.
- * 
- * Dipakai HANYA oleh: resources/views/inertia-app.blade.php
- * Route yang dilayani: /inertia-demo
+ * Entry point untuk halaman Inertia.
+ * Dipakai oleh: resources/views/inertia-app.blade.php
  */
 
 import { createApp, h } from 'vue'

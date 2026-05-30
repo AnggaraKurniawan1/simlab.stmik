@@ -66,7 +66,7 @@ class ProfileController extends Controller
             $this->validationService->checkAndUpdateProfileCompletion($user);
         }
 
-        return back()->with('success', 'Profil berhasil diperbarui.');
+        return Redirect::route('profile.edit')->with('success', 'Profil berhasil diperbarui.');
     }
 
     public function destroy(Request $request)

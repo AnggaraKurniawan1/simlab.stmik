@@ -25,7 +25,7 @@ class ProfileUpdateRequest extends FormRequest
                 'email',
                 'max:255',
                 Rule::unique(User::class)->ignore($this->user()->id),
-                new \App\Rules\DomainEmailRule($this->user()->role)
+                new \App\Rules\DomainEmailRule($this->user()->role ?? 'mahasiswa')
             ],
             'nim_nip'      => ['nullable', 'string', 'max:30'],
             'jurusan'      => ['nullable', 'string', 'max:100'],

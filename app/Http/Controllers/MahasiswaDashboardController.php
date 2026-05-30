@@ -10,7 +10,6 @@ use App\Models\PeminjamanLab;
 use App\Models\PendaftaranSertifikasi;
 use App\Models\SuratBebasLab;
 use App\Models\User;
-use Illuminate\Support\Facades\Auth;
 
 class MahasiswaDashboardController extends Controller
 {
@@ -21,7 +20,7 @@ class MahasiswaDashboardController extends Controller
     public function index(\Illuminate\Http\Request $request)
     {
         /** @var User $user */
-        $user = Auth::user();
+        $user = $request->user();
 
         $data = [
             'pendingSertifikasi' => PendaftaranSertifikasi::where('user_id', $user->id)->where('status', 'menunggu')->count(),
@@ -31,6 +30,10 @@ class MahasiswaDashboardController extends Controller
             'logAktivitas'       => LogAktivitas::where('user_id', $user->id)->latest()->take(5)->get(),
             'profileCheck'       => $this->validationService->canAccessFeatures($user),
         ];
+
+        if ($request->expectsJson() || $request->is('api/*')) {
+            return response()->json($data);
+        }
 
         return Inertia::render('Mahasiswa/Dashboard', $data);
     }

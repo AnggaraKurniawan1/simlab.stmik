@@ -11,10 +11,8 @@ class DosenPeminjamanLabController extends Controller
     public function index(Request $request)
     {
         $peminjamans = PeminjamanLab::where('user_id', auth()->id())->latest()->paginate(10);
-        $ruangans = \App\Models\Ruangan::orderBy('nama_ruangan')->get();
         return Inertia::render('Dosen/PeminjamanLab/Index', [
             'peminjamans' => $peminjamans,
-            'ruangans' => $ruangans,
         ]);
     }
 
@@ -66,6 +64,30 @@ class DosenPeminjamanLabController extends Controller
         abort_if($peminjaman->user_id !== auth()->id(), 403);
         return Inertia::render('Dosen/PeminjamanLab/Show', [
             'peminjaman' => $peminjaman
+        ]);
+    }
+
+    public function cetakBuktiPinjam(Request $request, PeminjamanLab $peminjaman)
+    {
+        abort_if($peminjaman->user_id !== auth()->id(), 403);
+
+        $kepalaLab = \App\Models\User::where('role', 'kepala_lab')->first();
+
+        return view('mahasiswa.peminjaman_lab.cetak-bukti-pinjam', [
+            'peminjaman' => $peminjaman,
+            'kepalaLab' => $kepalaLab,
+        ]);
+    }
+
+    public function cetakBuktiKembali(Request $request, PeminjamanLab $peminjaman)
+    {
+        abort_if($peminjaman->user_id !== auth()->id(), 403);
+
+        $kepalaLab = \App\Models\User::where('role', 'kepala_lab')->first();
+
+        return view('mahasiswa.peminjaman_lab.cetak-bukti-kembali', [
+            'peminjaman' => $peminjaman,
+            'kepalaLab' => $kepalaLab,
         ]);
     }
 
