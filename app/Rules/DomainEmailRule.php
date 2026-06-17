@@ -23,6 +23,12 @@ class DomainEmailRule implements ValidationRule
      */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
+        if (!is_string($value) || !preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $value)) {
+            $fail('Alamat email harus menggunakan domain lengkap, contoh nama@gmail.com.');
+
+            return;
+        }
+
         $setting = SiteSetting::first();
         if (!$setting) return;
 

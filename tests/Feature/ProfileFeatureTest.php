@@ -134,6 +134,21 @@ class ProfileFeatureTest extends TestCase
         ])->assertSessionHasErrors(['email']);
     }
 
+    public function test_update_gagal_jika_domain_email_tidak_lengkap(): void
+    {
+        /** @var User $user */
+        $user = User::factory()->create(['role' => 'mahasiswa']);
+        $emailSebelumnya = $user->email;
+        $this->actingAs($user);
+
+        $this->patch(route('profile.update'), [
+            'name'  => $user->name,
+            'email' => '5@gmail',
+        ])->assertSessionHasErrors(['email']);
+
+        $this->assertSame($emailSebelumnya, $user->refresh()->email);
+    }
+
     // ── profile_completed Auto-Update (Mahasiswa) ─────────────────
 
     public function test_profile_completed_diupdate_setelah_lengkapi_profil_mahasiswa(): void

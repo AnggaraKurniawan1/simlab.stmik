@@ -35,7 +35,8 @@ function submit() {
         <div class="form-group">
             <label class="form-label" for="email">Alamat Email</label>
             <input id="email" class="form-input" :class="{ 'is-invalid': form.errors.email }"
-                type="email" v-model="form.email" required
+                type="email" v-model="form.email" required pattern=".+@.+\..+"
+                title="Masukkan email lengkap, contoh nama@gmail.com"
                 placeholder="email@kampus.ac.id">
             <div v-if="form.errors.email" class="form-error">{{ form.errors.email }}</div>
         </div>

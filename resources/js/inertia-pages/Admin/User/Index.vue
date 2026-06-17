@@ -295,7 +295,8 @@ function getRoleConfig(role) {
             </div>
             <div style="margin-bottom:14px">
               <label style="display:block;font-size:12px;font-weight:600;color:#374151;margin-bottom:5px">Email</label>
-              <input v-model="addForm.email" type="email" required placeholder="email@example.com"
+              <input v-model="addForm.email" type="email" required pattern=".+@.+\..+"
+                title="Masukkan email lengkap, contoh nama@gmail.com" placeholder="email@example.com"
                 style="width:100%;padding:9px 12px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:inherit;outline:none;background:#f8fafc;box-sizing:border-box">
             </div>
             <div style="margin-bottom:14px">
@@ -364,7 +365,8 @@ function getRoleConfig(role) {
             </div>
             <div style="margin-bottom:16px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Email</label>
-              <input v-model="editForm.email" type="email" required
+              <input v-model="editForm.email" type="email" required pattern=".+@.+\..+"
+                title="Masukkan email lengkap, contoh nama@gmail.com"
                 style="width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:8px;font-size:13px;font-family:inherit;outline:none;box-sizing:border-box">
             </div>
             <div style="margin-bottom:16px">

@@ -165,7 +165,9 @@ function updatePassword() {
               </div>
               <div>
                 <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">Email <span style="color:#ef4444">*</span></label>
-                <input v-model="form.email" type="email" required style="width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;box-sizing:border-box">
+                <input v-model="form.email" type="email" required pattern=".+@.+\..+"
+                  title="Masukkan email lengkap, contoh nama@gmail.com"
+                  style="width:100%;padding:10px 14px;border:1.5px solid #e2e8f0;border-radius:10px;font-size:14px;box-sizing:border-box">
               </div>
             </div>
 

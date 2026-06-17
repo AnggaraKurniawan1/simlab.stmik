@@ -1,5 +1,4 @@
 <script setup>
-import { Link } from '@inertiajs/vue3'
 import AppLayout from '../Layouts/AppLayout.vue'
 
 defineProps({
@@ -81,27 +80,5 @@ defineProps({
       </div>
     </div>
 
-    <div class="menu-grid">
-      <Link href="/dosen/peminjaman-lab" class="menu-card" style="--mc-color:linear-gradient(90deg,#f59e0b,#d97706);--mc-bg:rgba(245,158,11,.1);--mc-text:#d97706">
-        <div class="menu-card-icon">🏫</div>
-        <h4>Peminjaman Lab</h4>
-        <p>Ajukan dan pantau status permohonan peminjaman ruangan laboratorium.</p>
-        <div class="menu-card-arrow"><i class="fa fa-arrow-right"></i> Kelola</div>
-      </Link>
-      
-      <Link href="/dosen/modul" class="menu-card" style="--mc-color:linear-gradient(90deg,#06b6d4,#0891b2);--mc-bg:rgba(6,182,212,.1);--mc-text:#0891b2">
-        <div class="menu-card-icon">📚</div>
-        <h4>Modul Praktikum</h4>
-        <p>Unggah dan kelola modul praktikum yang dapat diakses mahasiswa.</p>
-        <div class="menu-card-arrow"><i class="fa fa-arrow-right"></i> Kelola</div>
-      </Link>
-
-      <Link href="/dosen/izin-penelitian" class="menu-card" style="--mc-color:linear-gradient(90deg,#10b981,#059669);--mc-bg:rgba(16,185,129,.1);--mc-text:#10b981">
-        <div class="menu-card-icon">🔬</div>
-        <h4>Izin Penelitian</h4>
-        <p>Ajukan izin penelitian laboratorium untuk penelitian Anda.</p>
-        <div class="menu-card-arrow"><i class="fa fa-arrow-right"></i> Kelola</div>
-      </Link>
-    </div>
   </AppLayout>
 </template>

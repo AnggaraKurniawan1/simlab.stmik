@@ -92,6 +92,121 @@ function handleLogout() {
 // Helpers for active links
 const isActive = (path) => currentPath.value.startsWith(path)
 const isExactActive = (path) => currentPath.value === path
+
+const openSidebarMenus = ref({})
+
+const dashboardMenu = computed(() => {
+  if (isMahasiswa.value) return { label: 'Dashboard', href: '/mahasiswa/dashboard', icon: 'fa-th-large' }
+  if (isDosen.value) return { label: 'Dashboard', href: '/dosen/dashboard', icon: 'fa-th-large' }
+  if (isAdmin.value) return { label: 'Dashboard', href: '/admin/dashboard', icon: 'fa-th-large' }
+  if (isKepalaLab.value) return { label: 'Dashboard', href: '/kepala_lab/dashboard', icon: 'fa-th-large' }
+  return null
+})
+
+const serviceMenus = computed(() => {
+  if (isMahasiswa.value) {
+    return [
+      { label: 'Daftar Sertifikasi', href: '/mahasiswa/sertifikasi', icon: 'fa-certificate', excludePaths: ['/mahasiswa/sertifikasi/riwayat'] },
+      { label: 'Riwayat Sertifikasi', href: '/mahasiswa/sertifikasi/riwayat', icon: 'fa-list-alt' },
+      { label: 'Peminjaman Lab', href: '/mahasiswa/peminjaman-lab', icon: 'fa-door-open' },
+      { label: 'Izin Penelitian', href: '/mahasiswa/izin-penelitian', icon: 'fa-flask' },
+      { label: 'Surat Bebas Lab', href: '/mahasiswa/surat-bebas-lab', icon: 'fa-file-alt' }
+    ]
+  }
+
+  if (isDosen.value) {
+    return [
+      { label: 'Peminjaman Lab', href: '/dosen/peminjaman-lab', icon: 'fa-door-open' },
+      { label: 'Izin Penelitian', href: '/dosen/izin-penelitian', icon: 'fa-flask' },
+      { label: 'Modul Praktikum', href: '/dosen/modul', icon: 'fa-book' }
+    ]
+  }
+
+  if (isAdmin.value) {
+    return [
+      { label: 'Peserta Sertifikasi', href: '/admin/sertifikasi', icon: 'fa-certificate' },
+      { label: 'Daftar Sertifikasi', href: '/admin/skema', icon: 'fa-list-alt' },
+      { label: 'Jadwal Sertifikasi', href: '/admin/jadwal', icon: 'fa-calendar-alt' },
+      { label: 'Peminjaman Lab', href: '/admin/peminjaman-lab', icon: 'fa-door-open' },
+      { label: 'Izin Penelitian', href: '/admin/izin-penelitian', icon: 'fa-flask' },
+      { label: 'Surat Bebas Lab', href: '/admin/surat-bebas-lab', icon: 'fa-file-alt' }
+    ]
+  }
+
+  if (isKepalaLab.value) {
+    return [
+      { label: 'Validasi Sertifikasi', href: '/kepala_lab/sertifikasi', icon: 'fa-clipboard-check' },
+      { label: 'Peminjaman Lab', href: '/kepala_lab/peminjaman-lab', icon: 'fa-door-open' },
+      { label: 'Izin Penelitian', href: '/kepala_lab/izin-penelitian', icon: 'fa-flask' },
+      { label: 'Surat Bebas Lab', href: '/kepala_lab/surat-bebas-lab', icon: 'fa-file-alt' }
+    ]
+  }
+
+  return []
+})
+
+const companyProfileMenus = computed(() => {
+  if (isAdmin.value) {
+    return [
+      { label: 'Profil Website', href: '/admin/site-setting', icon: 'fa-globe' },
+      { label: 'Berita & Pengumuman', href: '/admin/berita', icon: 'fa-newspaper' },
+      { label: 'Struktur Organisasi', href: '/kepala_lab/struktur', icon: 'fa-sitemap' }
+    ]
+  }
+
+  if (isKepalaLab.value) {
+    return [
+      { label: 'Berita & Pengumuman', href: '/admin/berita', icon: 'fa-newspaper' },
+      { label: 'Struktur Organisasi', href: '/kepala_lab/struktur', icon: 'fa-sitemap' }
+    ]
+  }
+
+  return []
+})
+
+const settingProfileMenus = computed(() => {
+  if (isAdmin.value) {
+    return [
+      { label: 'Manajemen Ruangan', href: '/admin/ruangan', icon: 'fa-door-open' },
+      { label: 'Program Studi', href: '/admin/program-studi', icon: 'fa-graduation-cap' },
+      { label: 'Manajemen User', href: '/admin/users', icon: 'fa-users' },
+      { label: 'Profil Saya', href: '/profile', icon: 'fa-user-cog' }
+    ]
+  }
+
+  return [
+    { label: 'Profil Saya', href: '/profile', icon: 'fa-user-cog' }
+  ]
+})
+
+const sidebarGroups = computed(() => {
+  return [
+    { key: 'layanan', label: 'Layanan', icon: 'fa-layer-group', items: serviceMenus.value },
+    { key: 'company-profile', label: 'Company Profile', icon: 'fa-building', items: companyProfileMenus.value },
+    { key: 'setting-profile', label: 'Setting Profile', icon: 'fa-user-cog', items: settingProfileMenus.value }
+  ].filter(group => group.items.length > 0)
+})
+
+function isMenuItemActive(item) {
+  if (item.excludePaths?.some(path => isActive(path))) return false
+  if (item.exact) return isExactActive(item.href)
+  return (item.activePaths || [item.href]).some(path => isActive(path))
+}
+
+function isMenuActive(items) {
+  return items.some(item => isMenuItemActive(item))
+}
+
+function isMenuOpen(key, items) {
+  return openSidebarMenus.value[key] ?? isMenuActive(items)
+}
+
+function toggleSidebarMenu(key, items) {
+  openSidebarMenus.value = {
+    ...openSidebarMenus.value,
+    [key]: !isMenuOpen(key, items)
+  }
+}
 </script>
 
 <template>
@@ -115,112 +230,48 @@ const isExactActive = (path) => currentPath.value === path
       <nav class="sidebar-nav">
           <div class="sidebar-section">
               <div class="sidebar-section-title">Menu Utama</div>
-              
-              <template v-if="isMahasiswa">
-                <Link href="/mahasiswa/dashboard" class="sidebar-link" :class="{ active: isActive('/mahasiswa/dashboard') }">
-                    <i class="fa fa-th-large"></i> Dashboard
-                </Link>
-                <Link href="/mahasiswa/sertifikasi" class="sidebar-link" :class="{ active: isActive('/mahasiswa/sertifikasi') }">
-                    <i class="fa fa-certificate"></i> Sertifikasi
-                </Link>
-                <Link href="/mahasiswa/izin-penelitian" class="sidebar-link" :class="{ active: isActive('/mahasiswa/izin-penelitian') }">
-                    <i class="fa fa-flask"></i> Izin Penelitian
-                </Link>
-                <Link href="/mahasiswa/peminjaman-lab" class="sidebar-link" :class="{ active: isActive('/mahasiswa/peminjaman-lab') }">
-                    <i class="fa fa-door-open"></i> Peminjaman Lab
-                </Link>
-                <Link href="/mahasiswa/surat-bebas-lab" class="sidebar-link" :class="{ active: isActive('/mahasiswa/surat-bebas-lab') }">
-                    <i class="fa fa-file-alt"></i> Surat Bebas Lab
-                </Link>
-              </template>
 
-              <template v-else-if="isDosen">
-                <Link href="/dosen/dashboard" class="sidebar-link" :class="{ active: isActive('/dosen/dashboard') }">
-                    <i class="fa fa-th-large"></i> Dashboard
-                </Link>
-                <Link href="/dosen/peminjaman-lab" class="sidebar-link" :class="{ active: isActive('/dosen/peminjaman-lab') }">
-                    <i class="fa fa-door-open"></i> Peminjaman Lab
-                </Link>
-                <Link href="/dosen/izin-penelitian" class="sidebar-link" :class="{ active: isActive('/dosen/izin-penelitian') }">
-                    <i class="fa fa-flask"></i> Izin Penelitian
-                </Link>
-                <Link href="/dosen/modul" class="sidebar-link" :class="{ active: isActive('/dosen/modul') }">
-                    <i class="fa fa-book"></i> Modul Praktikum
-                </Link>
-              </template>
-
-              <template v-else-if="isAdmin">
-                <Link href="/admin/dashboard" class="sidebar-link" :class="{ active: isActive('/admin/dashboard') }">
-                    <i class="fa fa-th-large"></i> Dashboard
-                </Link>
-                <Link href="/admin/sertifikasi" class="sidebar-link" :class="{ active: isActive('/admin/sertifikasi') }">
-                    <i class="fa fa-certificate"></i> Sertifikasi
-                </Link>
-                <Link href="/admin/skema" class="sidebar-link" :class="{ active: isActive('/admin/skema') }">
-                    <i class="fa fa-list-alt"></i> Skema Sertifikasi
-                </Link>
-                <Link href="/admin/jadwal" class="sidebar-link" :class="{ active: isActive('/admin/jadwal') }">
-                    <i class="fa fa-calendar-alt"></i> Jadwal Sertifikasi
-                </Link>
-                <Link href="/admin/peminjaman-lab" class="sidebar-link" :class="{ active: isActive('/admin/peminjaman-lab') }">
-                    <i class="fa fa-door-open"></i> Peminjaman Lab
-                </Link>
-                <Link href="/admin/izin-penelitian" class="sidebar-link" :class="{ active: isActive('/admin/izin-penelitian') }">
-                    <i class="fa fa-flask"></i> Izin Penelitian
-                </Link>
-                <Link href="/admin/surat-bebas-lab" class="sidebar-link" :class="{ active: isActive('/admin/surat-bebas-lab') }">
-                    <i class="fa fa-file-alt"></i> Surat Bebas Lab
-                </Link>
-                <Link href="/admin/ruangan" class="sidebar-link" :class="{ active: isActive('/admin/ruangan') }">
-                    <i class="fa fa-door-open"></i> Manajemen Ruangan
-                </Link>
-                <Link href="/admin/program-studi" class="sidebar-link" :class="{ active: isActive('/admin/program-studi') }">
-                    <i class="fa fa-graduation-cap"></i> Program Studi
-                </Link>
-                <Link href="/admin/users" class="sidebar-link" :class="{ active: isActive('/admin/users') }">
-                    <i class="fa fa-users"></i> Manajemen User
-                </Link>
-                <Link href="/admin/berita" class="sidebar-link" :class="{ active: isActive('/admin/berita') }">
-                    <i class="fa fa-newspaper"></i> Berita &amp; Pengumuman
-                </Link>
-                <Link href="/kepala_lab/struktur" class="sidebar-link" :class="{ active: isActive('/kepala_lab/struktur') }">
-                    <i class="fa fa-sitemap"></i> Struktur Organisasi
-                </Link>
-                <Link href="/admin/site-setting" class="sidebar-link" :class="{ active: isActive('/admin/site-setting') }">
-                    <i class="fa fa-globe"></i> Profil Website
-                </Link>
-              </template>
-
-              <template v-else-if="isKepalaLab">
-                <Link href="/kepala_lab/dashboard" class="sidebar-link" :class="{ active: isActive('/kepala_lab/dashboard') }">
-                    <i class="fa fa-th-large"></i> Dashboard
-                </Link>
-                <Link href="/kepala_lab/sertifikasi" class="sidebar-link" :class="{ active: isActive('/kepala_lab/sertifikasi') }">
-                    <i class="fa fa-clipboard-check"></i> Validasi Sertifikasi
-                </Link>
-                <Link href="/kepala_lab/izin-penelitian" class="sidebar-link" :class="{ active: isActive('/kepala_lab/izin-penelitian') }">
-                    <i class="fa fa-flask"></i> Izin Penelitian
-                </Link>
-                <Link href="/kepala_lab/peminjaman-lab" class="sidebar-link" :class="{ active: isActive('/kepala_lab/peminjaman-lab') }">
-                    <i class="fa fa-door-open"></i> Peminjaman Lab
-                </Link>
-                <Link href="/kepala_lab/surat-bebas-lab" class="sidebar-link" :class="{ active: isActive('/kepala_lab/surat-bebas-lab') }">
-                    <i class="fa fa-file-alt"></i> Surat Bebas Lab
-                </Link>
-                <Link href="/admin/berita" class="sidebar-link" :class="{ active: isActive('/admin/berita') }">
-                    <i class="fa fa-newspaper"></i> Berita &amp; Pengumuman
-                </Link>
-                <Link href="/kepala_lab/struktur" class="sidebar-link" :class="{ active: isActive('/kepala_lab/struktur') }">
-                    <i class="fa fa-sitemap"></i> Struktur Organisasi
-                </Link>
-              </template>
-          </div>
-
-          <div class="sidebar-section">
-              <div class="sidebar-section-title">Akun</div>
-              <Link href="/profile" class="sidebar-link" :class="{ active: isActive('/profile') }">
-                  <i class="fa fa-user-cog"></i> Profil Saya
+              <Link
+                v-if="dashboardMenu"
+                :href="dashboardMenu.href"
+                class="sidebar-link"
+                :class="{ active: isMenuItemActive(dashboardMenu) }"
+              >
+                  <i class="fa" :class="dashboardMenu.icon"></i>
+                  <span>{{ dashboardMenu.label }}</span>
               </Link>
+
+              <div
+                v-for="group in sidebarGroups"
+                :key="group.key"
+                class="sidebar-dropdown"
+                :class="{ open: isMenuOpen(group.key, group.items), active: isMenuActive(group.items) }"
+              >
+                  <button
+                    type="button"
+                    class="sidebar-dropdown-trigger"
+                    @click="toggleSidebarMenu(group.key, group.items)"
+                  >
+                      <span class="sidebar-dropdown-label">
+                          <i class="fa" :class="group.icon"></i>
+                          <span>{{ group.label }}</span>
+                      </span>
+                      <i class="fa fa-chevron-down sidebar-dropdown-chevron"></i>
+                  </button>
+
+                  <div v-show="isMenuOpen(group.key, group.items)" class="sidebar-submenu">
+                      <Link
+                        v-for="item in group.items"
+                        :key="item.href"
+                        :href="item.href"
+                        class="sidebar-sublink"
+                        :class="{ active: isMenuItemActive(item) }"
+                      >
+                          <i class="fa" :class="item.icon"></i>
+                          <span>{{ item.label }}</span>
+                      </Link>
+                  </div>
+              </div>
           </div>
       </nav>
 

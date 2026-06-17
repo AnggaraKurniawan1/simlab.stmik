@@ -24,7 +24,7 @@ function submit() {
 <template>
   <GuestLayout>
     <h2 class="auth-card-title">Reset Password 🔑</h2>
-    <p class="auth-card-sub">Silakan masukkan password baru Anda.</p>
+    <p class="auth-card-sub">Masukkan password baru untuk akun SIMLAB Anda.</p>
 
     <form @submit.prevent="submit">
         <div class="form-group">
@@ -40,6 +40,7 @@ function submit() {
                 type="password" v-model="form.password" required autofocus
                 placeholder="Min. 8 karakter">
             <div v-if="form.errors.password" class="form-error">{{ form.errors.password }}</div>
+            <div class="form-hint">Gunakan minimal 8 karakter.</div>
         </div>
 
         <div class="form-group">
@@ -51,7 +52,7 @@ function submit() {
 
         <button type="submit" class="btn-auth" :disabled="form.processing">
             <i class="fa fa-lock" style="margin-right:8px"></i>
-            {{ form.processing ? 'Memproses...' : 'Reset Password' }}
+            {{ form.processing ? 'Memproses...' : 'Simpan Password Baru' }}
         </button>
     </form>
 
@@ -76,6 +77,7 @@ function submit() {
 .form-input.is-invalid { border-color: #ef4444; background: #fff9f9 }
 .form-input[readonly] { opacity: .7; cursor: not-allowed }
 .form-error { color: #ef4444; font-size: 12px; margin-top: 4px }
+.form-hint { color: #64748b; font-size: 11px; margin-top: 6px }
 .btn-auth {
     width: 100%; padding: 13px; border-radius: 10px;
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));

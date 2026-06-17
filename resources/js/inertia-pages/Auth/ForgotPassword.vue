@@ -19,18 +19,22 @@ function submit() {
   <GuestLayout>
     <h2 class="auth-card-title">Lupa Password? 🔒</h2>
     <p class="auth-card-sub" style="margin-bottom:15px">
-        Masukkan alamat email Anda dan kami akan mengirimkan link untuk mereset password Anda.
+        Masukkan alamat email akun Anda. Kami akan mengirim link untuk membuat password baru.
     </p>
 
-    <div v-if="status" class="session-status">{{ status }}</div>
+    <div v-if="status" class="session-status">
+        <i class="fa fa-check-circle" style="margin-right:6px"></i>{{ status }}
+    </div>
 
     <form @submit.prevent="submit">
         <div class="form-group">
             <label class="form-label" for="email">Alamat Email</label>
             <input id="email" class="form-input" :class="{ 'is-invalid': form.errors.email }"
-                type="email" v-model="form.email" required autofocus
+                type="email" v-model="form.email" required autofocus pattern=".+@.+\..+"
+                title="Masukkan email lengkap, contoh nama@gmail.com"
                 placeholder="email@kampus.ac.id">
             <div v-if="form.errors.email" class="form-error">{{ form.errors.email }}</div>
+            <div class="form-hint">Link berlaku selama 60 menit dan hanya dapat digunakan satu kali.</div>
         </div>
 
         <button type="submit" class="btn-auth" :disabled="form.processing">
@@ -59,6 +63,7 @@ function submit() {
 .form-input:focus { border-color: var(--color-primary); background: #fff; box-shadow: 0 0 0 3px rgba(var(--color-primary-rgb),.1) }
 .form-input.is-invalid { border-color: #ef4444; background: #fff9f9 }
 .form-error { color: #ef4444; font-size: 12px; margin-top: 4px }
+.form-hint { color: #64748b; font-size: 11px; margin-top: 6px }
 .btn-auth {
     width: 100%; padding: 13px; border-radius: 10px;
     background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
