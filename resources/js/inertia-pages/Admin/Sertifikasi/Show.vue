@@ -65,7 +65,6 @@ function isActive(stepIndex) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- DETAIL CARD -->
       <div>
         <div class="card" style="margin-bottom:16px" :style="`border-left:4px solid ${getStatusConfig(pendaftaran.status).dot}`">
           <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
@@ -139,7 +138,6 @@ function isActive(stepIndex) {
           </div>
         </div>
 
-        <!-- TINDAKAN -->
         <div v-if="pendaftaran.status === 'menunggu'" class="card" style="border-left:4px solid #f59e0b">
           <div class="card-header">
             <h3><i class="fa fa-gavel" style="color:#d97706;margin-right:8px"></i>Tindakan Admin</h3>
@@ -167,9 +165,7 @@ function isActive(stepIndex) {
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
-        <!-- PESERTA INFO -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
             <h3><i class="fa fa-user" style="color:#4f46e5;margin-right:8px"></i>Informasi Peserta</h3>
@@ -200,7 +196,6 @@ function isActive(stepIndex) {
           </div>
         </div>
 
-        <!-- PROGRES STATUS -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
             <h3><i class="fa fa-list-check" style="color:#4f46e5;margin-right:8px"></i>Progres</h3>

@@ -40,7 +40,6 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
-      <!-- MAIN DETAIL -->
       <div>
         <div class="card" :style="`margin-bottom:16px;border-left:4px solid ${getStatusConfig(izin.status).dot}`">
           <div class="card-header" style="background:linear-gradient(135deg,rgba(16,185,129,.05),rgba(5,150,105,.05))">
@@ -74,7 +73,7 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
 
             <div v-if="izin.dokumen_berkas" style="margin-bottom:20px;padding:14px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
               <div style="font-size:11px;color:#94a3b8;font-weight:700;text-transform:uppercase;letter-spacing:.5px;margin-bottom:8px">Dokumen Lampiran</div>
-              <a :href="`/storage-public/${izin.dokumen_berkas}`" target="_blank"
+              <a :href="`/files/${izin.dokumen_berkas}`" target="_blank"
                 style="display:inline-flex;align-items:center;gap:8px;padding:8px 16px;background:#fff;border:1.5px solid #4f46e5;color:#4f46e5;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600;transition:all .2s"
                 @mouseover="$event.currentTarget.style.background='#4f46e5'; $event.currentTarget.style.color='#fff'" 
                 @mouseout="$event.currentTarget.style.background='#fff'; $event.currentTarget.style.color='#4f46e5'">
@@ -92,7 +91,6 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
         </div>
       </div>
 
-      <!-- SIDEBAR STATUS TIMELINE -->
       <div>
         <div class="card">
           <div class="card-header">

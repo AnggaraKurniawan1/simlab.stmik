@@ -10,7 +10,6 @@ class DosenDashboardController extends Controller
 {
     public function index(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = auth()->user();
         
         $data = [

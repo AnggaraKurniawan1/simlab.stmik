@@ -1,5 +1,6 @@
 <?php
-namespace App;
+
+namespace App\Services;
 
 use Illuminate\Http\Request;
 

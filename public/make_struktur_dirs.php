@@ -1,6 +1,4 @@
 <?php
-// Script to create directories and run DB migration for struktur organisasi
-// Run once at: http://127.0.0.1:8000/make_struktur_dirs.php
 
 $dirs = [
     __DIR__ . '/../resources/views/kepala_lab/struktur',
@@ -15,7 +13,6 @@ foreach ($dirs as $dir) {
     }
 }
 
-// DB migration
 try {
     $pdo = new PDO('mysql:host=127.0.0.1;port=3306;dbname=lab_management', 'root', '');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
@@ -33,7 +30,6 @@ try {
 
     echo "Table struktur_organisasi: OK\n";
 
-    // Seed sample data if empty
     $count = $pdo->query("SELECT COUNT(*) FROM struktur_organisasi")->fetchColumn();
     if ($count == 0) {
         $pdo->exec("INSERT INTO struktur_organisasi (nama, jabatan, deskripsi, urutan, created_at, updated_at) VALUES
@@ -50,7 +46,6 @@ try {
     echo "DB Error: " . $e->getMessage() . "\n";
 }
 
-// Write blade view
 $viewPath = __DIR__ . '/../resources/views/kepala_lab/struktur/index.blade.php';
 if (!file_exists($viewPath)) {
     $viewContent = <<<'BLADE'

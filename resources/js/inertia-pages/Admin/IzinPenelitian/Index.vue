@@ -64,7 +64,6 @@ function getStatusConfig(status) {
       <i class="fa fa-check-circle"></i> {{ $page.props.flash.success }}
     </div>
 
-    <!-- STAT CARDS -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:14px;margin-bottom:24px">
       <div class="card">
         <div class="card-body" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
@@ -123,7 +122,6 @@ function getStatusConfig(status) {
       </div>
     </div>
 
-    <!-- FILTER TABS -->
     <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px">
       <button @click="filterStatus = ''" :style="filterStatus === '' ? 'background:#4f46e5;color:#fff;border-color:#4f46e5' : 'background:#fff;color:#64748b;border-color:#e2e8f0'" style="padding:7px 16px;border-radius:8px;font-size:13px;font-weight:600;border:1.5px solid;cursor:pointer;transition:all .2s">
         Semua
@@ -142,7 +140,6 @@ function getStatusConfig(status) {
       </button>
     </div>
 
-    <!-- TABLE -->
     <div class="card">
       <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
         <h3><i class="fa fa-flask" style="color:#10b981;margin-right:8px"></i>Daftar Permohonan</h3>

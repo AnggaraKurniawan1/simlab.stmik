@@ -57,7 +57,6 @@ function formatDate(dateString) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 360px;gap:24px;align-items:start">
-      <!-- FORM -->
       <div class="card">
         <div class="card-header">
           <h3><i class="fa fa-paper-plane" style="color:#4f46e5;margin-right:8px"></i>Form Pendaftaran Sertifikasi</h3>
@@ -117,7 +116,6 @@ function formatDate(dateString) {
         </div>
       </div>
 
-      <!-- SIDEBAR INFO -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">

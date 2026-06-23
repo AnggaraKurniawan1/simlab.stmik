@@ -30,8 +30,6 @@
             min-height: 100vh;
             width: 100%;
         }
-
-        /* SIDEBAR */
         .sidebar {
             width: 260px;
             height: 100vh;
@@ -293,8 +291,6 @@
             color: rgba(255, 255, 255, .5);
             text-transform: capitalize
         }
-
-        /* MAIN */
         .main-wrap {
             margin-left: 260px;
             flex: 1;
@@ -360,8 +356,6 @@
             font-size: 20px;
             color: #475569
         }
-
-        /* NOTIFICATIONS */
         .notification-wrapper {
             position: relative;
         }
@@ -467,8 +461,6 @@
             padding: 28px;
             flex: 1
         }
-
-        /* CARDS */
         .page-title {
             font-size: 22px;
             font-weight: 800;
@@ -591,8 +583,6 @@
             align-items: center;
             gap: 4px
         }
-
-        /* TABLE */
         .card {
             background: #fff;
             border-radius: 16px;
@@ -641,8 +631,6 @@
             background: #fee2e2;
             color: #dc2626
         }
-
-        /* RESPONSIVE */
         @media(max-width:768px) {
             .sidebar {
                 transform: translateX(-260px)
@@ -680,8 +668,6 @@
         body.landing-page #app {
             display: block;
         }
-
-        /* MISSING CLASSES */
         .btn-primary {
             background: linear-gradient(135deg, var(--color-primary), var(--color-secondary));
             color: #fff;

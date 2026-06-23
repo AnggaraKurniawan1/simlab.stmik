@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use Inertia\Inertia;
 use App\Models\SuratBebasLab;
 use App\Models\User;
-use App\SuratBebasLabService;
+use App\Services\SuratBebasLabService;
 use Illuminate\Http\Request;
 use Illuminate\Validation\ValidationException;
 
@@ -23,7 +23,6 @@ class MahasiswaSuratBebasLabController extends Controller
 
     public function store(Request $request)
     {
-        /** @var \App\Models\User $user */
         $user = auth()->user();
 
         try {

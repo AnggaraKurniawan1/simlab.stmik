@@ -272,7 +272,6 @@
     <div class="page">
         <div class="content">
 
-            <!-- KOP SURAT -->
             <div class="kop">
                 <img src="{{ asset('images/stmik-logo.png') }}" alt="Logo STMIK" class="kop-logo">
                 <div class="kop-teks">
@@ -286,7 +285,6 @@
                 </div>
             </div>
 
-            <!-- JUDUL -->
             <div class="judul-surat">
                 <div class="j1">Surat Bukti Pengembalian Laboratorium</div>
                 <div class="j2">Nomor: {{ sprintf('STMIK/%04d/Lab/Kembali/%d', $peminjaman->id, now()->year) }}</div>
@@ -352,7 +350,6 @@
                 Berdasarkan verifikasi pengembalian, dinyatakan bahwa seluruh tanggung jawab terkait peminjaman di atas telah diselesaikan. Surat bukti pengembalian ini diberikan agar dapat dipergunakan sebagaimana mestinya.
             </p>
 
-            <!-- TANDA TANGAN -->
             <div class="ttd-wrap">
                 <div class="ttd-box">
                     <div class="tgl">Samarinda, {{ (\Carbon\Carbon::parse($peminjaman->updated_at ?? now()))->isoFormat('D MMMM YYYY') }}</div>

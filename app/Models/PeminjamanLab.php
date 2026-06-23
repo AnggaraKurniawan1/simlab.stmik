@@ -8,7 +8,7 @@ class PeminjamanLab extends Model
 {
     use HasFactory;
     protected $table = 'peminjaman_lab';
-    protected $fillable = ['user_id', 'ruangan', 'tanggal_pinjam', 'jam_mulai', 'jam_selesai', 'keperluan', 'status', 'surat_keterangan', 'waktu_dikembalikan', 'waktu_diterima_admin'];
+    protected $fillable = ['user_id', 'ruangan', 'tanggal_pinjam', 'jam_mulai', 'jam_selesai', 'keperluan', 'status', 'surat_keterangan', 'catatan_penolakan', 'waktu_dikembalikan', 'waktu_diterima_admin'];
     protected $casts = [
         'tanggal_pinjam' => 'date',
         'waktu_dikembalikan' => 'datetime',

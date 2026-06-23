@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use App\Models\PeminjamanLab;
-use App\AvailableSchedule;
 use Illuminate\Http\Request;
+use App\Rules\AvailableSchedule;
 
 class PeminjamanLabController extends Controller
 {
@@ -28,7 +28,7 @@ class PeminjamanLabController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'ruangan'          => ['required', 'max:100', new \App\AvailableSchedule(
+            'ruangan'          => ['required', 'max:100', new AvailableSchedule(
                 $request->ruangan,
                 $request->tanggal_pinjam,
                 $request->jam_mulai,
@@ -70,16 +70,11 @@ class PeminjamanLabController extends Controller
         ]);
     }
 
-    /**
-     * Cetak bukti peminjaman lab
-     */
     public function cetakBuktiPinjam(Request $request, PeminjamanLab $peminjaman)
     {
         abort_if($peminjaman->user_id !== auth()->id(), 403);
 
         $kepalaLab = \App\Models\User::where('role', 'kepala_lab')->first();
-
-        // wantsJson removed
 
         return view('mahasiswa.peminjaman_lab.cetak-bukti-pinjam', [
             'peminjaman' => $peminjaman,
@@ -87,16 +82,11 @@ class PeminjamanLabController extends Controller
         ]);
     }
 
-    /**
-     * Cetak bukti pengembalian lab
-     */
     public function cetakBuktiKembali(Request $request, PeminjamanLab $peminjaman)
     {
         abort_if($peminjaman->user_id !== auth()->id(), 403);
 
         $kepalaLab = \App\Models\User::where('role', 'kepala_lab')->first();
-
-        // wantsJson removed
 
         return view('mahasiswa.peminjaman_lab.cetak-bukti-kembali', [
             'peminjaman' => $peminjaman,

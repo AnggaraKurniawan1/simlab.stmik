@@ -113,7 +113,6 @@ function destroy(id) {
 
       <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px">
         <div v-for="s in strukturs" :key="s.id" style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.07);overflow:hidden;border:1px solid #f1f5f9">
-          <div style="height:6px;background:linear-gradient(90deg,#4f46e5,#7c3aed)"></div>
           <div style="padding:20px;text-align:center">
             <img v-if="s.foto" :src="`/files/${s.foto}`" :alt="s.nama"
               style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #e0e7ff;margin-bottom:12px">
@@ -141,7 +140,6 @@ function destroy(id) {
       </div>
     </div>
 
-    <!-- ADD MODAL -->
     <div v-if="showAddModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -197,7 +195,6 @@ function destroy(id) {
       </div>
     </div>
 
-    <!-- EDIT MODAL -->
     <div v-if="showEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2)">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">

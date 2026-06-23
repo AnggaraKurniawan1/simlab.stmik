@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use App\Http\Requests\ProfileUpdateRequest;
-use App\ProfileValidationService;
+use App\Services\ProfileValidationService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -22,7 +22,6 @@ class ProfileController extends Controller
     {
         $user = $request->user();
 
-        // Get validation status untuk ditampilkan di view
         $profileValidation = $this->validationService->validateProfileCompletion($user);
 
         return Inertia::render('Profile/Edit', [
@@ -42,7 +41,6 @@ class ProfileController extends Controller
             $user->email_verified_at = null;
         }
 
-        // Upload foto profil
         if ($request->hasFile('foto_profil')) {
             if ($user->foto_profil) {
                 Storage::disk('public')->delete($user->foto_profil);
@@ -50,7 +48,6 @@ class ProfileController extends Controller
             $data['foto_profil'] = $request->file('foto_profil')->store('foto_profil', 'public');
         }
 
-        // Upload tanda tangan (khusus kepala_lab)
         if ($request->hasFile('tanda_tangan') && $user->role === 'kepala_lab') {
             if ($user->tanda_tangan) {
                 Storage::disk('public')->delete($user->tanda_tangan);
@@ -61,7 +58,6 @@ class ProfileController extends Controller
         $user->fill($data);
         $user->save();
 
-        // Auto-check dan update profile_completed flag untuk mahasiswa
         if ($user->isMahasiswa()) {
             $this->validationService->checkAndUpdateProfileCompletion($user);
         }
@@ -80,8 +76,6 @@ class ProfileController extends Controller
         $user->delete();
         $request->session()->invalidate();
         $request->session()->regenerateToken();
-
-        // wantsJson removed
 
         return Redirect::to('/');
     }

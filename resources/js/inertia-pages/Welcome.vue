@@ -445,7 +445,6 @@ const scrollTo = (id) => {
             
             <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:20px">
                 <div v-for="s in strukturs" :key="s.id" style="background:#fff;border-radius:16px;box-shadow:0 2px 12px rgba(0,0,0,.04);overflow:hidden;border:1px solid #e2e8f0;transition:all .3s" onmouseover="this.style.transform='translateY(-4px)';this.style.boxShadow='0 12px 24px rgba(0,0,0,.08)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='0 2px 12px rgba(0,0,0,.04)'">
-                    <div style="height:6px;background:linear-gradient(90deg,#0ea5e9,#0284c7)"></div>
                     <div style="padding:24px 20px;text-align:center">
                         <img v-if="s.foto" :src="`/storage-public/${s.foto}`" :alt="s.nama" style="width:80px;height:80px;border-radius:50%;object-fit:cover;border:3px solid #e0f2fe;margin-bottom:14px;box-shadow:0 4px 12px rgba(14,165,233,.2)">
                         <div v-else style="width:80px;height:80px;border-radius:50%;background:linear-gradient(135deg,#0ea5e9,#0284c7);display:flex;align-items:center;justify-content:center;margin:0 auto 14px;font-size:28px;color:#fff;font-weight:700;box-shadow:0 4px 12px rgba(14,165,233,.2)">
@@ -707,7 +706,6 @@ const scrollTo = (id) => {
 .services-bg { background: #f8fafc; }
 .services-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
 .service-card { background: white; border-radius: 20px; padding: 32px; border: 1px solid #e2e8f0; transition: all 0.3s; position: relative; overflow: hidden; }
-.service-card::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px; background: var(--card-gradient); }
 .service-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0, 0, 0, 0.08); border-color: transparent; }
 .service-icon { width: 64px; height: 64px; border-radius: 16px; margin-bottom: 20px; display: flex; align-items: center; justify-content: center; font-size: 28px; background: var(--icon-bg); }
 .service-card h3 { font-size: 19px; font-weight: 700; color: #0f172a; margin-bottom: 10px; }

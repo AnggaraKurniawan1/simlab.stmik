@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use Inertia\Inertia;
 use App\Models\PeminjamanLab;
+use App\Rules\AvailableSchedule;
 use Illuminate\Http\Request;
 
 class DosenPeminjamanLabController extends Controller
@@ -27,7 +28,7 @@ class DosenPeminjamanLabController extends Controller
     public function store(Request $request)
     {
         $request->validate([
-            'ruangan'          => ['required', 'max:100', new \App\AvailableSchedule(
+            'ruangan'          => ['required', 'max:100', new AvailableSchedule(
                 $request->ruangan,
                 $request->tanggal_pinjam,
                 $request->jam_mulai,

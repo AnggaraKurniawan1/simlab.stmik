@@ -3,7 +3,7 @@
 namespace App\Http\Controllers;
 
 use Inertia\Inertia;
-use App\ProfileValidationService;
+use App\Services\ProfileValidationService;
 use App\Models\IzinPenelitian;
 use App\Models\LogAktivitas;
 use App\Models\PeminjamanLab;
@@ -19,7 +19,6 @@ class MahasiswaDashboardController extends Controller
 
     public function index(\Illuminate\Http\Request $request)
     {
-        /** @var User $user */
         $user = $request->user();
 
         $data = [

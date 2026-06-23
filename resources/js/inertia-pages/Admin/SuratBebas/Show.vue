@@ -85,7 +85,6 @@ function getSteps(status) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- DETAIL CARD -->
       <div>
         <div class="card" style="margin-bottom:16px" :style="`border-left:4px solid ${getStatusConfig(surat.status).dot}`">
           <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
@@ -135,14 +134,12 @@ function getSteps(status) {
           </div>
         </div>
 
-        <!-- TINDAKAN ADMIN -->
         <div v-if="surat.status === 'menunggu' || surat.status === 'masih_tanggungan'" class="card" style="border-left:4px solid #f59e0b">
           <div class="card-header" style="background:linear-gradient(135deg,rgba(245,158,11,.05),transparent)">
             <h3><i class="fa fa-gavel" style="color:#d97706;margin-right:8px"></i>Tindakan Admin</h3>
           </div>
           <div class="card-body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-              <!-- VERIFIKASI -->
               <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:20px">
                 <h4 style="font-size:14px;font-weight:700;color:#15803d;margin:0 0 8px 0"><i class="fa fa-check-circle" style="margin-right:6px"></i>Verifikasi</h4>
                 <p style="font-size:13px;color:#64748b;margin:0 0 16px 0;line-height:1.5">Verifikasi dan teruskan ke Kepala Lab untuk persetujuan.</p>
@@ -154,7 +151,6 @@ function getSteps(status) {
                 </button>
               </div>
 
-              <!-- TANGGUNGAN -->
               <div style="background:#fff7ed;border:1px solid #fed7aa;border-radius:12px;padding:20px">
                 <h4 style="font-size:14px;font-weight:700;color:#c2410c;margin:0 0 8px 0"><i class="fa fa-exclamation-triangle" style="margin-right:6px"></i>Tandai Tanggungan</h4>
                 <p style="font-size:13px;color:#64748b;margin:0 0 12px 0;line-height:1.5">Tandai jika mahasiswa masih memiliki tanggungan lab.</p>
@@ -184,9 +180,7 @@ function getSteps(status) {
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
-        <!-- PEMOHON INFO -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
             <h3><i class="fa fa-user" style="color:#4f46e5;margin-right:8px"></i>Informasi Mahasiswa</h3>
@@ -217,7 +211,6 @@ function getSteps(status) {
           </div>
         </div>
 
-        <!-- PROGRES STATUS -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
             <h3><i class="fa fa-list-check" style="color:#4f46e5;margin-right:8px"></i>Progres Status</h3>
@@ -243,7 +236,6 @@ function getSteps(status) {
           </div>
         </div>
 
-        <!-- TIMESTAMP -->
         <div class="card">
           <div class="card-body" style="padding:14px 16px">
             <p style="font-size:12px;color:#94a3b8;display:flex;align-items:center;gap:6px;margin:0">

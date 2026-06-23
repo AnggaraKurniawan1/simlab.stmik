@@ -74,7 +74,6 @@ function truncate(str, n) {
       {{ error || Object.values($page.props.errors)[0] }}
     </div>
 
-    <!-- Info Box -->
     <div style="background:#f0f9ff;border:1px solid #bae6fd;border-radius:12px;padding:18px 20px;margin-bottom:24px;display:flex;gap:14px;align-items:flex-start">
       <div style="font-size:28px;flex-shrink:0">📋</div>
       <div>
@@ -128,7 +127,6 @@ function truncate(str, n) {
           </div>
         </Link>
 
-        <!-- Pagination -->
         <div v-if="surats.last_page > 1" style="display:flex;justify-content:center;gap:8px;margin-top:16px">
           <Link v-for="(link, index) in surats.links" :key="index"
             :href="link.url || ''"

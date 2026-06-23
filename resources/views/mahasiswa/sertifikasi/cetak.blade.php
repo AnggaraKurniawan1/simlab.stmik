@@ -14,7 +14,6 @@
             color: #1e293b;
         }
 
-        /* ====== PRINT BAR ====== */
         .print-bar {
             position: fixed; top: 0; left: 0; right: 0;
             background: #0f172a; color: #fff;
@@ -26,7 +25,6 @@
         .btn-p { padding: 8px 22px; background: #4f46e5; color: #fff; border: none; border-radius: 7px; font-size: 14px; font-weight: 700; cursor: pointer; font-family: inherit; }
         .btn-b { padding: 8px 16px; background: transparent; color: #94a3b8; border: 1px solid #475569; border-radius: 7px; font-size: 14px; cursor: pointer; font-family: inherit; text-decoration: none; }
 
-        /* ====== PAGE A4 LANDSCAPE ====== */
         .page {
             width: 297mm;
             height: 210mm;
@@ -37,11 +35,9 @@
             box-shadow: 0 4px 40px rgba(0,0,0,.3);
         }
 
-        /* Double border frame */
         .frame-outer { position: absolute; inset: 6px; border: 2.5px solid #1e293b; pointer-events: none; z-index: 10; }
         .frame-inner { position: absolute; inset: 10px; border: 1px solid #1e293b; pointer-events: none; z-index: 10; }
 
-        /* ====== WATERMARK ====== */
         .wm {
             position: absolute; top: 50%; left: 50%;
             transform: translate(-50%, -50%) rotate(-30deg);
@@ -51,7 +47,6 @@
             letter-spacing: 10px; font-family: 'Playfair Display', serif;
         }
 
-        /* ====== MAIN WRAPPER ====== */
         .cert-wrap {
             position: relative; z-index: 2;
             padding: 9mm 14mm 7mm;
@@ -59,7 +54,6 @@
             display: flex; flex-direction: column;
         }
 
-        /* ====== KOP ====== */
         .kop {
             display: flex; align-items: center; gap: 14px;
             padding-bottom: 6px;
@@ -77,7 +71,6 @@
             border-bottom: 1px solid #cbd5e1; margin-bottom: 0;
         }
 
-        /* ====== CERT TITLE ====== */
         .cert-title { text-align: center; padding: 3px 0 2px; }
         .cert-title .pre-title {
             font-size: 8.5pt; letter-spacing: 4px; text-transform: uppercase;
@@ -99,13 +92,11 @@
         .cert-divider-line { flex: 1; height: 1px; background: #1e293b; }
         .cert-divider-diamond { width: 7px; height: 7px; background: #1e293b; transform: rotate(45deg); margin: 0 8px; }
 
-        /* ====== BODY ====== */
         .cert-body {
             display: flex; gap: 14px; align-items: flex-start;
             flex: 1; margin-top: 6px;
         }
 
-        /* FOTO */
         .photo-col { flex-shrink: 0; text-align: center; width: 82px; }
         .photo-frame {
             width: 74px; height: 94px;
@@ -121,7 +112,6 @@
         }
         .photo-caption { font-size: 6.5pt; color: #94a3b8; margin-top: 4px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; }
 
-        /* IDENTITAS */
         .iden-col { flex: 1; }
         .present-text { font-size: 9.5pt; color: #475569; font-style: italic; font-family: 'EB Garamond', serif; margin-bottom: 1px; }
         .recipient-name {
@@ -139,7 +129,6 @@
         .skema-inline { display: inline-flex; align-items: center; gap: 6px; }
         .skema-inline-icon { font-size: 10pt; }
 
-        /* STATUS */
         .status-area { margin: 6px 0 4px; display: flex; align-items: center; gap: 0; flex-wrap: nowrap; }
         .status-pill {
             display: inline-flex; align-items: center; gap: 6px;
@@ -167,7 +156,6 @@
             background: #fff; letter-spacing: .3px; font-family: 'EB Garamond', serif;
         }
 
-        /* ====== SKEMA LOGO (RIGHT) ====== */
         .skema-col { flex-shrink: 0; width: 140px; text-align: center; display: flex; flex-direction: column; align-items: center; }
         .skema-logo-wrap {
             width: 136px; padding: 10px;
@@ -193,7 +181,6 @@
             font-family: 'Lato', sans-serif;
         }
 
-        /* ====== TTD + QR FOOTER ====== */
         .cert-footer { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 4px; }
         .qr-box { text-align: center; }
         .qr-box img { width: 72px; height: 72px; display: block; margin: 0 auto 3px; }
@@ -208,7 +195,6 @@
         .ttd-name { font-size: 11.5pt; font-weight: 700; font-family: 'Playfair Display', serif; color: #0f172a; }
         .ttd-nip { font-size: 8.5pt; color: #64748b; margin-top: 1px; }
 
-        /* ====== PRINT ====== */
         @media print {
             .print-bar { display: none !important; }
             body { background: #fff; }

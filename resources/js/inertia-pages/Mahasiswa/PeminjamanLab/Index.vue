@@ -96,7 +96,6 @@ function truncate(str, n) {
           </div>
         </Link>
 
-        <!-- Pagination -->
         <div v-if="peminjamans.last_page > 1" style="display:flex;justify-content:center;gap:8px;margin-top:16px">
           <Link v-for="(link, index) in peminjamans.links" :key="index"
             :href="link.url || ''"

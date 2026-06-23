@@ -40,7 +40,15 @@ class AdminPeminjamanLabController extends Controller
 
     public function tolak(Request $request, PeminjamanLab $peminjaman)
     {
-        $peminjaman->update(['status' => 'ditolak']);
+        $validated = $request->validate([
+            'catatan_penolakan' => 'required|string|max:500',
+        ]);
+
+        $peminjaman->update([
+            'status' => 'ditolak',
+            'catatan_penolakan' => $validated['catatan_penolakan'],
+        ]);
+
         return back()->with('success', 'Peminjaman ditolak.');
     }
 

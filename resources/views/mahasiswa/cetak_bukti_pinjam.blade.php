@@ -26,7 +26,6 @@
             background: #fff;
         }
 
-        /* KOP */
         .kop {
             display: flex;
             align-items: center;
@@ -69,7 +68,6 @@
             margin-top: 2px;
         }
 
-        /* JUDUL */
         .judul-surat {
             text-align: center;
             margin: 10px 0 8px;
@@ -87,7 +85,6 @@
             margin-top: 3px;
         }
 
-        /* TEKS */
         .teks {
             text-align: justify;
             line-height: 1.65;
@@ -95,7 +92,6 @@
             font-size: 11pt;
         }
 
-        /* TABEL DATA */
         .tb {
             width: 100%;
             margin: 5px 0 5px 8px;
@@ -117,7 +113,6 @@
             text-align: center;
         }
 
-        /* TTD */
         .ttd-wrap {
             margin-top: 14px;
             display: flex;
@@ -179,7 +174,6 @@
             margin-top: 2px;
         }
 
-        /* STATUS BADGE */
         .status-badge {
             display: inline-block;
             padding: 4px 12px;
@@ -214,7 +208,6 @@
             color: #312e81;
         }
 
-        /* WATERMARK */
         .wm {
             position: fixed;
             top: 50%;
@@ -235,7 +228,6 @@
             z-index: 1;
         }
 
-        /* PRINT BAR */
         .print-bar {
             position: fixed;
             top: 0;
@@ -314,7 +306,6 @@
     <div class="page">
         <div class="content">
 
-            <!-- KOP SURAT -->
             <div class="kop">
                 <img src="{{ asset('images/stmik-logo.png') }}" alt="Logo STMIK" class="kop-logo">
                 <div class="kop-teks">
@@ -328,13 +319,11 @@
                 </div>
             </div>
 
-            <!-- JUDUL -->
             <div class="judul-surat">
                 <div class="j1">Bukti Peminjaman Laboratorium</div>
                 <div class="j2">Nomor: {{ sprintf('STMIK/PINJAM/%04d/%s/%d', $peminjaman->id, strtoupper(now()->locale('id')->isoFormat('MMM')), now()->year) }}</div>
             </div>
 
-            <!-- STATUS -->
             <div style="text-align: center; margin: 4px 0 8px;">
                 <span class="status-badge status-{{ str_replace(' ', '_', $peminjaman->status) }}">
                     @switch($peminjaman->status)
@@ -428,7 +417,6 @@
                 laboratorium komputer STMIK Samarinda.
             </p>
 
-            <!-- TANDA TANGAN -->
             <div class="ttd-wrap">
                 <div class="ttd-box">
                     <div class="tgl">Samarinda, {{ now()->isoFormat('D MMMM YYYY') }}</div>

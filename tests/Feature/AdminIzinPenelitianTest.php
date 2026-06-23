@@ -36,9 +36,6 @@ class AdminIzinPenelitianTest extends TestCase
         ]);
     }
 
-    // =========================================================
-    //  INDEX
-    // =========================================================
 
     public function test_admin_can_view_izin_penelitian_list(): void
     {
@@ -79,9 +76,6 @@ class AdminIzinPenelitianTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    // =========================================================
-    //  SHOW
-    // =========================================================
 
     public function test_admin_can_view_detail_izin_penelitian(): void
     {
@@ -95,9 +89,6 @@ class AdminIzinPenelitianTest extends TestCase
         $response->assertOk();
     }
 
-    // =========================================================
-    //  VERIFIKASI
-    // =========================================================
 
     public function test_admin_can_verifikasi_izin_penelitian(): void
     {
@@ -115,9 +106,6 @@ class AdminIzinPenelitianTest extends TestCase
         ]);
     }
 
-    // =========================================================
-    //  TOLAK
-    // =========================================================
 
     public function test_admin_can_tolak_izin_penelitian_with_catatan(): void
     {

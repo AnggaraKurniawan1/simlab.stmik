@@ -30,8 +30,8 @@ class IzinPenelitian extends Model
         static::updated(function ($model) {
             if ($model->isDirty('status') && $model->user) {
                 $model->user->notify(new \App\Notifications\StatusUpdatedNotification(
-                    class_basename($model), 
-                    $model->status, 
+                    class_basename($model),
+                    $model->status,
                     $model->id
                 ));
             }

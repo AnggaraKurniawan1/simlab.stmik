@@ -53,7 +53,6 @@ function getStatusConfig(status) {
 
 <template>
   <AppLayout title="Surat Bebas Lab">
-    <!-- FILTER -->
     <div class="card" style="margin-bottom:20px">
       <div class="card-body" style="padding:14px 20px">
         <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -80,7 +79,6 @@ function getStatusConfig(status) {
       <i class="fa fa-check-circle"></i> {{ $page.props.flash.success }}
     </div>
 
-    <!-- TABLE -->
     <div class="card">
       <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
         <h3><i class="fa fa-file-alt" style="color:#0ea5e9;margin-right:8px"></i>Daftar Permohonan Surat Bebas Lab</h3>

@@ -47,7 +47,6 @@ function loadData() {
   })
 }
 
-// Debounce search
 let searchTimeout = null
 watch([search, roleFilter], () => {
   if (searchTimeout) clearTimeout(searchTimeout)
@@ -131,7 +130,6 @@ function getRoleConfig(role) {
       <i class="fa fa-times-circle"></i> {{ $page.props.flash.error }}
     </div>
 
-    <!-- STATS -->
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-bottom:24px">
       <div class="card">
         <div class="card-body" style="padding:14px 16px;display:flex;align-items:center;gap:12px">
@@ -180,9 +178,7 @@ function getRoleConfig(role) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 340px;gap:20px;align-items:start">
-      <!-- USER TABLE -->
       <div>
-        <!-- FILTER -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-body" style="padding:14px 16px">
             <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -275,7 +271,6 @@ function getRoleConfig(role) {
         </div>
       </div>
 
-      <!-- TAMBAH USER FORM -->
       <div class="card" style="position:sticky;top:20px">
         <div class="card-header">
           <h3><i class="fa fa-user-plus" style="color:#10b981;margin-right:8px"></i>Tambah User Baru</h3>
@@ -343,7 +338,6 @@ function getRoleConfig(role) {
       </div>
     </div>
 
-    <!-- EDIT MODAL -->
     <div v-if="showEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:16px;width:100%;max-width:480px;box-shadow:0 25px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #f1f5f9">

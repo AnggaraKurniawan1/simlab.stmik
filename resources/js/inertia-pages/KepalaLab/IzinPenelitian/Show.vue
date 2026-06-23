@@ -73,7 +73,6 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- MAIN DETAIL -->
       <div>
         <div class="card" style="margin-bottom:16px" :style="`border-left:4px solid ${getStatusConfig(izin.status).dot}`">
           <div class="card-header">
@@ -125,14 +124,12 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
           </div>
         </div>
 
-        <!-- ACTION CARD (only if diverifikasi) -->
         <div v-if="izin.status === 'diverifikasi'" class="card" style="border-left:4px solid #10b981">
           <div class="card-header" style="background:linear-gradient(135deg,rgba(16,185,129,.05),transparent)">
             <h3><i class="fa fa-gavel" style="color:#059669;margin-right:8px"></i>Keputusan Kepala Lab</h3>
           </div>
           <div class="card-body">
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px">
-              <!-- APPROVE -->
               <div style="background:#f0fdf4;border:1px solid #86efac;border-radius:12px;padding:20px">
                 <h4 style="font-size:14px;font-weight:700;color:#15803d;margin-bottom:8px"><i class="fa fa-check-circle" style="margin-right:6px"></i>Setujui</h4>
                 <p style="font-size:13px;color:#64748b;margin-bottom:16px;line-height:1.5">Setujui permohonan izin penelitian ini secara resmi.</p>
@@ -147,7 +144,6 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
                 </form>
               </div>
 
-              <!-- REJECT -->
               <div style="background:#fff1f2;border:1px solid #fda4af;border-radius:12px;padding:20px">
                 <h4 style="font-size:14px;font-weight:700;color:#be123c;margin-bottom:8px"><i class="fa fa-times-circle" style="margin-right:6px"></i>Tolak</h4>
                 <p style="font-size:13px;color:#64748b;margin-bottom:12px;line-height:1.5">Tolak permohonan jika tidak memenuhi syarat.</p>
@@ -180,9 +176,7 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
-        <!-- PEMOHON INFO -->
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
             <h3><i class="fa fa-user" style="color:#10b981;margin-right:8px"></i>Informasi Pemohon</h3>
@@ -209,7 +203,6 @@ const order = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 1 }
           </div>
         </div>
 
-        <!-- STATUS TIMELINE -->
         <div class="card">
           <div class="card-header">
             <h3><i class="fa fa-list-check" style="color:#10b981;margin-right:8px"></i>Progres Status</h3>

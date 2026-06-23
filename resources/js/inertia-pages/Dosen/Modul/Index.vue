@@ -78,7 +78,7 @@ function getFileIcon(path) {
     </div>
 
     <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px">
-      <div v-for="m in moduls.data" :key="m.id" class="card" style="border-top:4px solid #06b6d4">
+      <div v-for="m in moduls.data" :key="m.id" class="card">
         <div class="card-body" style="padding:20px">
           <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
             <div style="width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#06b6d4,#0891b2);display:flex;align-items:center;justify-content:center;flex-shrink:0">
@@ -112,7 +112,6 @@ function getFileIcon(path) {
       </Link>
     </div>
 
-    <!-- ADD MODAL -->
     <div v-if="showAddModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:520px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">

@@ -85,13 +85,11 @@ function updatePassword() {
       <p class="page-sub">Perbarui informasi akun dan foto profil Anda.</p>
     </div>
 
-    <!-- Flash Messages -->
     <div v-if="$page.props.flash?.status === 'profile-updated' || $page.props.flash?.success"
       style="background:#dcfce7;border:1px solid #86efac;color:#16a34a;border-radius:10px;padding:12px 16px;margin-bottom:20px;display:flex;align-items:center;gap:8px;font-size:14px">
       <i class="fa fa-check-circle"></i> Profil berhasil diperbarui.
     </div>
 
-    <!-- Validation Warnings (for mahasiswa) -->
     <div v-if="validation && !validation.is_complete && user.role === 'mahasiswa'"
       style="background:#fffbeb;border:1px solid #fde68a;color:#92400e;border-radius:10px;padding:14px 16px;margin-bottom:20px;font-size:13px">
       <div style="display:flex;align-items:center;gap:8px;font-weight:700;margin-bottom:8px">
@@ -103,7 +101,6 @@ function updatePassword() {
     </div>
 
     <div style="display:grid;grid-template-columns:280px 1fr;gap:24px;align-items:start">
-      <!-- FOTO PROFIL -->
       <div class="card">
         <div class="card-body" style="text-align:center;padding:24px">
           <div @click="fotoRef?.click()" style="cursor:pointer;margin-bottom:16px">
@@ -124,7 +121,6 @@ function updatePassword() {
           <div style="font-size:12px;color:#94a3b8;margin-top:4px">{{ user.email }}</div>
         </div>
 
-        <!-- TANDA TANGAN (Kepala Lab only) -->
         <template v-if="user.role === 'kepala_lab'">
           <div style="border-top:1px solid #f1f5f9;padding:16px">
             <div style="font-size:12px;font-weight:700;color:#374151;margin-bottom:10px">
@@ -143,7 +139,6 @@ function updatePassword() {
         </template>
       </div>
 
-      <!-- FORM DATA PROFIL -->
       <div class="card">
         <div class="card-header">
           <h3><i class="fa fa-user-edit" style="color:#4f46e5;margin-right:8px"></i>Data Pribadi</h3>
@@ -200,7 +195,6 @@ function updatePassword() {
         </div>
       </div>
 
-      <!-- FORM UBAH PASSWORD -->
       <div class="card" style="margin-top:24px">
         <div class="card-header">
           <h3><i class="fa fa-lock" style="color:#ef4444;margin-right:8px"></i>Ubah Password</h3>

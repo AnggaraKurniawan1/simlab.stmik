@@ -52,7 +52,6 @@ function getStatusConfig(status) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- DETAIL -->
       <div>
         <div class="card" style="margin-bottom:16px" :style="`border-left:4px solid ${getStatusConfig(surat.status).dot}`">
           <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
@@ -97,7 +96,6 @@ function getStatusConfig(status) {
           </div>
         </div>
 
-        <!-- TINDAKAN KEPALA LAB -->
         <div v-if="surat.status === 'diverifikasi'" class="card" style="border-left:4px solid #10b981">
           <div class="card-header" style="background:linear-gradient(135deg,rgba(16,185,129,.05),transparent)">
             <h3><i class="fa fa-stamp" style="color:#059669;margin-right:8px"></i>Tindakan Kepala Lab</h3>
@@ -127,7 +125,6 @@ function getStatusConfig(status) {
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">

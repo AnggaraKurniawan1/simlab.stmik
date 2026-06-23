@@ -36,9 +36,6 @@ class KepalaLabIzinPenelitianTest extends TestCase
         ]);
     }
 
-    // =========================================================
-    //  INDEX
-    // =========================================================
 
     public function test_kepala_lab_can_view_izin_penelitian_list(): void
     {
@@ -70,9 +67,6 @@ class KepalaLabIzinPenelitianTest extends TestCase
         $response->assertRedirect(route('login'));
     }
 
-    // =========================================================
-    //  SHOW
-    // =========================================================
 
     public function test_kepala_lab_can_view_detail_izin_penelitian(): void
     {
@@ -86,9 +80,6 @@ class KepalaLabIzinPenelitianTest extends TestCase
         $response->assertOk();
     }
 
-    // =========================================================
-    //  SETUJUI
-    // =========================================================
 
     public function test_kepala_lab_can_setujui_izin_penelitian(): void
     {
@@ -109,9 +100,6 @@ class KepalaLabIzinPenelitianTest extends TestCase
         $this->assertNotNull($izin->tanggal_disetujui);
     }
 
-    // =========================================================
-    //  TOLAK
-    // =========================================================
 
     public function test_kepala_lab_can_tolak_izin_penelitian_with_catatan(): void
     {

@@ -1,8 +1,4 @@
 <script setup>
-/**
- * GuestLayout untuk Inertia — versi adaptasi dari layouts/GuestLayout.vue
- * Perbedaan utama: RouterLink diganti dengan Link dari @inertiajs/vue3
- */
 import { ref, onMounted } from 'vue'
 import { Link, usePage } from '@inertiajs/vue3'
 
@@ -38,7 +34,6 @@ onMounted(() => {
 </template>
 
 <style>
-/* CSS diambil dari GuestLayout.vue asli — identik */
 :root {
   --color-primary: #6366f1;
   --color-primary-rgb: 99,102,241;

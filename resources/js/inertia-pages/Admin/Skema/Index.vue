@@ -124,7 +124,7 @@ function destroy(id) {
       </div>
 
       <div v-else style="display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px">
-        <div v-for="s in skemas" :key="s.id" class="card" style="border-top:4px solid #4f46e5;transition:all .25s">
+        <div v-for="s in skemas" :key="s.id" class="card" style="transition:all .25s">
           <div class="card-body" style="padding:20px">
             <div style="display:flex;align-items:flex-start;gap:12px;margin-bottom:12px">
               <img v-if="s.logo" :src="`/storage-public/${s.logo}`" :alt="s.nama_skema"
@@ -153,7 +153,6 @@ function destroy(id) {
       </div>
     </div>
 
-    <!-- ADD MODAL -->
     <div v-if="showAddModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:540px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -219,7 +218,6 @@ function destroy(id) {
       </div>
     </div>
 
-    <!-- EDIT MODAL -->
     <div v-if="showEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:540px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">

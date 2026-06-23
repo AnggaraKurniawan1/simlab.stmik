@@ -5,7 +5,6 @@ namespace App\Rules;
 use Closure;
 use App\Models\SiteSetting;
 use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Translation\PotentiallyTranslatedString;
 
 class DomainEmailRule implements ValidationRule
 {
@@ -16,11 +15,6 @@ class DomainEmailRule implements ValidationRule
         $this->role = $role;
     }
 
-    /**
-     * Run the validation rule.
-     *
-     * @param  Closure(string, ?string=): PotentiallyTranslatedString  $fail
-     */
     public function validate(string $attribute, mixed $value, Closure $fail): void
     {
         if (!is_string($value) || !preg_match('/^[^@\s]+@[^@\s]+\.[^@\s]+$/', $value)) {
@@ -41,7 +35,6 @@ class DomainEmailRule implements ValidationRule
 
         if (empty($domain)) return;
 
-        // Clean up the domain (e.g. remove '@' if user typed it in settings)
         $domain = ltrim($domain, '@');
 
         if (!str_ends_with(strtolower($value), '@' . strtolower($domain))) {

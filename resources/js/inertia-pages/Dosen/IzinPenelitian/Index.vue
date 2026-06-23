@@ -87,7 +87,6 @@ function truncate(str, n) {
           </div>
         </Link>
 
-        <!-- Pagination -->
         <div v-if="izins.last_page > 1" style="display:flex;justify-content:center;gap:8px;margin-top:16px">
           <Link v-for="(link, index) in izins.links" :key="index"
             :href="link.url || ''"

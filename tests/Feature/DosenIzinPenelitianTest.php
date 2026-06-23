@@ -13,9 +13,6 @@ class DosenIzinPenelitianTest extends TestCase
 {
     use RefreshDatabase;
 
-    // =========================================================
-    //  Helper: buat user dosen yang sudah lengkap profilnya
-    // =========================================================
     private function createDosen(array $overrides = []): User
     {
         return User::factory()->create(array_merge([
@@ -26,9 +23,6 @@ class DosenIzinPenelitianTest extends TestCase
         ], $overrides));
     }
 
-    // =========================================================
-    //  INDEX  – GET /dosen/izin-penelitian
-    // =========================================================
 
     public function test_dosen_can_view_index_page(): void
     {
@@ -57,13 +51,9 @@ class DosenIzinPenelitianTest extends TestCase
 
         $response = $this->get(route('dosen.izin-penelitian.index'));
 
-        // Middleware role harus menolak (403)
         $response->assertStatus(403);
     }
 
-    // =========================================================
-    //  CREATE  – GET /dosen/izin-penelitian/create
-    // =========================================================
 
     public function test_dosen_can_view_create_page(): void
     {
@@ -75,9 +65,6 @@ class DosenIzinPenelitianTest extends TestCase
         $response->assertOk();
     }
 
-    // =========================================================
-    //  STORE  – POST /dosen/izin-penelitian
-    // =========================================================
 
     public function test_dosen_can_submit_izin_penelitian_without_file(): void
     {
@@ -159,9 +146,6 @@ class DosenIzinPenelitianTest extends TestCase
         $response->assertSessionHasErrors(['judul_penelitian']);
     }
 
-    // =========================================================
-    //  SHOW  – GET /dosen/izin-penelitian/{id}
-    // =========================================================
 
     public function test_dosen_can_view_own_izin_penelitian(): void
     {
@@ -200,13 +184,9 @@ class DosenIzinPenelitianTest extends TestCase
         $response->assertForbidden();
     }
 
-    // =========================================================
-    //  CETAK  – GET /dosen/izin-penelitian/{id}/cetak
-    // =========================================================
 
     public function test_dosen_can_cetak_if_status_disetujui(): void
     {
-        // Buat kepala lab agar query di controller tidak null
         User::factory()->create(['role' => 'kepala_lab']);
 
         $dosen = $this->createDosen();
@@ -262,9 +242,6 @@ class DosenIzinPenelitianTest extends TestCase
         $response->assertForbidden();
     }
 
-    // =========================================================
-    //  ROUTE INTEGRITY
-    // =========================================================
 
     public function test_required_dosen_izin_penelitian_routes_exist(): void
     {

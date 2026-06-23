@@ -87,7 +87,6 @@ class AdminSiteSettingController extends Controller
             $setting->logo = $request->file('logo')->store('site', 'public');
         }
 
-        // Handle gallery: remove deleted ones, add new ones
         $gallery = $setting->gallery_images ?? [];
         if ($request->filled('delete_gallery')) {
             foreach ($request->delete_gallery as $path) {

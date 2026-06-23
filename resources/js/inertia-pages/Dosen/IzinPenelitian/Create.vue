@@ -62,8 +62,6 @@ function submit() {
     ...customDataList.value.filter(item => item.trim() !== '')
   ]
 
-  // Clone form without mutating the original reactive object for data_dibutuhkan to avoid UI glitches
-  // We can just set it on the form before submitting
   form.transform((data) => ({
     ...data,
     data_dibutuhkan: finalDataDibutuhkan
@@ -83,7 +81,6 @@ function submit() {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 340px;gap:24px;align-items:start">
-      <!-- FORM CARD -->
       <div class="card">
         <div class="card-header">
           <h3><i class="fa fa-flask" style="color:#10b981;margin-right:8px"></i>Form Pengajuan Izin Penelitian</h3>
@@ -141,7 +138,6 @@ function submit() {
               <p v-if="form.errors.dokumen_berkas" style="color:#ef4444;font-size:12px;margin-top:6px">{{ form.errors.dokumen_berkas }}</p>
             </div>
 
-            <!-- DATA YANG DIBUTUHKAN -->
             <div style="margin-bottom:24px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px">
                 <i class="fa fa-list-check" style="color:#6366f1;margin-right:6px"></i>
@@ -160,7 +156,6 @@ function submit() {
                   </label>
                 </div>
                 
-                <!-- Tambah data custom -->
                 <div style="border-top:1px solid #e2e8f0;padding-top:12px">
                   <p style="font-size:12px;font-weight:600;color:#64748b;margin-bottom:8px"><i class="fa fa-plus-circle" style="color:#6366f1"></i> Tambah data lainnya:</p>
                   <div style="display:flex;flex-direction:column;gap:6px;margin-bottom:8px">
@@ -198,7 +193,6 @@ function submit() {
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">

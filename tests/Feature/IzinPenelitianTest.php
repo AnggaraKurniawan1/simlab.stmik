@@ -10,14 +10,6 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * Feature: Izin Penelitian — alur lengkap semua role.
- *
- * Status flow:
- *   menunggu → (admin) diverifikasi / ditolak → (kepala_lab) disetujui / ditolak
- *
- * Catatan: Tolak (admin & kepala_lab) wajib menyertakan catatan_verifikasi.
- */
 class IzinPenelitianTest extends TestCase
 {
     use RefreshDatabase;
@@ -29,13 +21,9 @@ class IzinPenelitianTest extends TestCase
         Storage::fake('public');
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // Helpers
-    // ─────────────────────────────────────────────────────────────
 
     private function makeMahasiswa(bool $complete = true): User
     {
-        /** @var User $user */
         $user = User::factory()->create([
             'role'              => 'mahasiswa',
             'profile_completed' => $complete,
@@ -48,21 +36,16 @@ class IzinPenelitianTest extends TestCase
 
     private function makeAdmin(): User
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'admin']);
         return $user;
     }
 
     private function makeKepalaLab(): User
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'kepala_lab']);
         return $user;
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // MAHASISWA
-    // ─────────────────────────────────────────────────────────────
 
     public function test_mahasiswa_bisa_akses_halaman_izin_penelitian(): void
     {
@@ -173,9 +156,6 @@ class IzinPenelitianTest extends TestCase
         $this->get(route('mahasiswa.izin-penelitian.cetak', $izin))->assertForbidden();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // ADMIN
-    // ─────────────────────────────────────────────────────────────
 
     public function test_admin_bisa_lihat_daftar_izin_penelitian(): void
     {
@@ -186,7 +166,6 @@ class IzinPenelitianTest extends TestCase
 
     public function test_non_admin_diblokir_dari_halaman_admin(): void
     {
-        /** @var User $dosen */
         $dosen = User::factory()->create(['role' => 'dosen']);
         $this->actingAs($dosen);
 
@@ -241,9 +220,6 @@ class IzinPenelitianTest extends TestCase
         $this->get(route('admin.izin-penelitian.show', $izin))->assertOk();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // KEPALA LAB
-    // ─────────────────────────────────────────────────────────────
 
     public function test_kepala_lab_bisa_lihat_daftar_izin_penelitian(): void
     {

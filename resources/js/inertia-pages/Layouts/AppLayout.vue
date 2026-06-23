@@ -1,10 +1,4 @@
 <script setup>
-/**
- * AppLayout.vue - Inertia Version
- * Menggunakan usePage().props untuk akses data (auth, siteSetting),
- * Link dari inertiajs menggantikan RouterLink,
- * dan useForm/router untuk logout.
- */
 import { ref, computed, onMounted, onUnmounted } from 'vue'
 import { Link, router, usePage } from '@inertiajs/vue3'
 
@@ -89,7 +83,6 @@ function handleLogout() {
   router.post('/logout')
 }
 
-// Helpers for active links
 const isActive = (path) => currentPath.value.startsWith(path)
 const isExactActive = (path) => currentPath.value === path
 
@@ -212,7 +205,6 @@ function toggleSidebarMenu(key, items) {
 <template>
   <div class="overlay" :class="{ show: isSidebarOpen }" @click="closeSidebar"></div>
 
-  <!-- SIDEBAR -->
   <aside class="sidebar" :class="{ open: isSidebarOpen }">
       <div class="sidebar-brand">
           <Link href="/" class="sidebar-logo">
@@ -287,7 +279,6 @@ function toggleSidebarMenu(key, items) {
       </div>
   </aside>
 
-  <!-- MAIN CONTENT -->
   <div class="main-wrap">
       <header class="topbar">
           <div style="display:flex;align-items:center;gap:14px">
@@ -295,7 +286,6 @@ function toggleSidebarMenu(key, items) {
               <span class="topbar-title">{{ title }}</span>
           </div>
           <div class="topbar-right">
-              <!-- NOTIFICATION -->
               <div class="notification-wrapper" v-if="isNotificationEnabled">
                   <button @click="toggleNotification" class="btn-notification">
                       <i class="fa fa-bell"></i>

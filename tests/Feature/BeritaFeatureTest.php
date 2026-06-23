@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * Feature: Berita — CRUD berita oleh Admin dan Kepala Lab.
- * Mahasiswa dan Dosen hanya bisa membaca (jika ada route publik).
- * Route berita berada di bawah middleware role:admin,kepala_lab.
- */
 class BeritaFeatureTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,19 +23,16 @@ class BeritaFeatureTest extends TestCase
 
     private function makeAdmin(): User
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'admin']);
         return $user;
     }
 
     private function makeKepalaLab(): User
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'kepala_lab']);
         return $user;
     }
 
-    // ── Akses ─────────────────────────────────────────────────────
 
     public function test_admin_bisa_akses_halaman_berita(): void
     {
@@ -58,7 +50,6 @@ class BeritaFeatureTest extends TestCase
 
     public function test_mahasiswa_diblokir_dari_halaman_berita(): void
     {
-        /** @var User $mahasiswa */
         $mahasiswa = User::factory()->create(['role' => 'mahasiswa', 'profile_completed' => true]);
         $this->actingAs($mahasiswa);
 
@@ -67,14 +58,12 @@ class BeritaFeatureTest extends TestCase
 
     public function test_dosen_diblokir_dari_halaman_berita(): void
     {
-        /** @var User $dosen */
         $dosen = User::factory()->create(['role' => 'dosen']);
         $this->actingAs($dosen);
 
         $this->get(route('admin.berita.index'))->assertForbidden();
     }
 
-    // ── Create ────────────────────────────────────────────────────
 
     public function test_admin_berhasil_buat_berita(): void
     {
@@ -127,7 +116,6 @@ class BeritaFeatureTest extends TestCase
         ])->assertSessionHasErrors(['konten']);
     }
 
-    // ── Edit / Update ─────────────────────────────────────────────
 
     public function test_admin_berhasil_update_berita(): void
     {
@@ -153,7 +141,6 @@ class BeritaFeatureTest extends TestCase
         ]);
     }
 
-    // ── Delete ────────────────────────────────────────────────────
 
     public function test_admin_berhasil_hapus_berita(): void
     {

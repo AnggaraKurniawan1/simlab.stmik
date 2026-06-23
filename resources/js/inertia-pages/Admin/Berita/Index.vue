@@ -146,7 +146,6 @@ function getKatConfig(kat) {
       <i class="fa fa-check-circle"></i> {{ $page.props.flash.success }}
     </div>
 
-    <!-- FILTER -->
     <div class="card" style="margin-bottom:16px">
       <div class="card-body" style="padding:12px 16px">
         <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -170,7 +169,6 @@ function getKatConfig(kat) {
       </div>
     </div>
 
-    <!-- TABLE -->
     <div class="card">
       <div class="card-body" style="padding:0">
         <div v-if="beritas.data.length === 0" style="padding:48px;text-align:center">
@@ -243,7 +241,6 @@ function getKatConfig(kat) {
       </div>
     </div>
 
-    <!-- ADD MODAL -->
     <div v-if="showAddModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px" @click.self="showAddModal = false">
       <div style="background:#fff;border-radius:16px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.2)">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #f1f5f9;position:sticky;top:0;background:#fff;z-index:1">
@@ -308,7 +305,6 @@ function getKatConfig(kat) {
       </div>
     </div>
 
-    <!-- EDIT MODAL -->
     <div v-if="showEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px" @click.self="showEditModal = false">
       <div style="background:#fff;border-radius:16px;width:100%;max-width:600px;max-height:90vh;overflow-y:auto;box-shadow:0 25px 60px rgba(0,0,0,.2)">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #f1f5f9;position:sticky;top:0;background:#fff;z-index:1">

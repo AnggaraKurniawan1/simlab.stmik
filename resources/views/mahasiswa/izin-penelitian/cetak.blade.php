@@ -26,7 +26,6 @@
             background: #fff;
         }
 
-        /* KOP */
         .kop {
             display: flex;
             align-items: center;
@@ -69,7 +68,6 @@
             margin-top: 2px;
         }
 
-        /* JUDUL */
         .judul-surat {
             text-align: center;
             margin: 10px 0 8px;
@@ -87,7 +85,6 @@
             margin-top: 3px;
         }
 
-        /* TEKS */
         .teks {
             text-align: justify;
             line-height: 1.65;
@@ -95,7 +92,6 @@
             font-size: 11pt;
         }
 
-        /* TABEL DATA */
         .tb {
             width: 100%;
             margin: 5px 0 5px 8px;
@@ -117,7 +113,6 @@
             text-align: center;
         }
 
-        /* TTD */
         .ttd-wrap {
             margin-top: 14px;
             display: flex;
@@ -179,13 +174,11 @@
             margin-top: 2px;
         }
 
-        /* TEMBUSAN */
         .tembusan {
             margin-top: 14px;
             font-size: 10.5pt;
         }
 
-        /* WATERMARK */
         .wm {
             position: fixed;
             top: 50%;
@@ -206,7 +199,6 @@
             z-index: 1;
         }
 
-        /* PRINT BAR */
         .print-bar {
             position: fixed;
             top: 0;
@@ -285,7 +277,6 @@
     <div class="page">
         <div class="content">
 
-            <!-- KOP SURAT -->
             <div class="kop">
                 <img src="{{ asset('images/stmik-logo.png') }}" alt="Logo STMIK" class="kop-logo">
                 <div class="kop-teks">
@@ -299,7 +290,6 @@
                 </div>
             </div>
 
-            <!-- JUDUL -->
             <div class="judul-surat">
                 <div class="j1">Surat Keterangan Izin Penelitian</div>
                 <div class="j2">Nomor: {{ sprintf('STMIK/%04d/Lab/%s/%d', $izin->id, strtoupper(now()->locale('id')->isoFormat('MMM')), now()->year) }}</div>
@@ -375,7 +365,6 @@
 
             <p class="teks">Demikian surat keterangan ini dibuat untuk digunakan sebagaimana mestinya.</p>
 
-            <!-- TANDA TANGAN -->
             <div class="ttd-wrap">
                 <div class="ttd-box">
                     <div class="tgl">Samarinda, {{ $izin->tanggal_disetujui ? $izin->tanggal_disetujui->isoFormat('D MMMM YYYY') : now()->isoFormat('D MMMM YYYY') }}</div>
@@ -393,7 +382,6 @@
                 </div>
             </div>
 
-            <!-- TEMBUSAN -->
             <div class="tembusan">
                 <strong>Tembusan:</strong>
                 <ol style="margin-left:18px;margin-top:3px">
@@ -405,11 +393,9 @@
         </div>
     </div>
 
-    <!-- HALAMAN 2: LAMPIRAN DAFTAR DATA -->
     <div class="page" style="margin-top:10mm;page-break-before:always">
         <div class="content">
 
-            <!-- KOP SURAT (sama) -->
             <div class="kop">
                 <img src="{{ asset('images/stmik-logo.png') }}" alt="Logo STMIK" class="kop-logo">
                 <div class="kop-teks">
@@ -423,7 +409,6 @@
                 </div>
             </div>
 
-            <!-- INFO LAMPIRAN -->
             <div style="margin-top:14px;font-size:11pt;line-height:1.9">
                 <div>Lampiran surat</div>
                 <table style="border-collapse:collapse;margin-top:2px">
@@ -440,12 +425,10 @@
                 </table>
             </div>
 
-            <!-- JUDUL DAFTAR DATA -->
             <div style="text-align:center;margin:20px 0 14px">
                 <div style="font-size:12pt;font-weight:bold;text-decoration:underline;text-transform:uppercase;letter-spacing:1px">Daftar Data</div>
             </div>
 
-            <!-- TABEL DAFTAR DATA -->
             <table style="width:100%;border-collapse:collapse;font-size:11pt">
                 <thead>
                     <tr>

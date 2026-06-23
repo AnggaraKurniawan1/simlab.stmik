@@ -8,15 +8,6 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Notification;
 use Tests\TestCase;
 
-/**
- * Feature: Peminjaman Lab — alur lengkap semua role.
- *
- * Status flow:
- *   menunggu → (admin) diverifikasi / ditolak
- *            → (kepala_lab) disetujui / ditolak
- *            → (mahasiswa/dosen) menunggu_kembali
- *            → (admin) dikembalikan
- */
 class PeminjamanLabTest extends TestCase
 {
     use RefreshDatabase;
@@ -27,9 +18,6 @@ class PeminjamanLabTest extends TestCase
         Notification::fake();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // Helpers
-    // ─────────────────────────────────────────────────────────────
 
     private function makeMahasiswa(bool $complete = true): User
     {
@@ -57,7 +45,6 @@ class PeminjamanLabTest extends TestCase
         return User::factory()->create(['role' => 'kepala_lab']);
     }
 
-    /** Payload valid untuk store peminjaman (ruangan adalah string nama). */
     private function payload(): array
     {
         return [
@@ -69,9 +56,6 @@ class PeminjamanLabTest extends TestCase
         ];
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // MAHASISWA
-    // ─────────────────────────────────────────────────────────────
 
     public function test_mahasiswa_bisa_lihat_halaman_peminjaman(): void
     {
@@ -182,9 +166,6 @@ class PeminjamanLabTest extends TestCase
         $this->get(route('mahasiswa.peminjaman-lab.cetak-bukti-kembali', $peminjaman))->assertOk();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // DOSEN
-    // ─────────────────────────────────────────────────────────────
 
     public function test_dosen_bisa_lihat_halaman_peminjaman(): void
     {
@@ -249,9 +230,6 @@ class PeminjamanLabTest extends TestCase
         $this->patch(route('dosen.peminjaman-lab.kembalikan', $peminjaman))->assertForbidden();
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // ADMIN
-    // ─────────────────────────────────────────────────────────────
 
     public function test_admin_bisa_lihat_daftar_peminjaman(): void
     {
@@ -287,11 +265,30 @@ class PeminjamanLabTest extends TestCase
         $peminjaman = PeminjamanLab::factory()->create(['status' => 'menunggu']);
         $this->actingAs($admin);
 
-        $this->post(route('admin.peminjaman-lab.tolak', $peminjaman))->assertRedirect();
+        $this->post(route('admin.peminjaman-lab.tolak', $peminjaman), [
+            'catatan_penolakan' => 'Jadwal lab sudah digunakan untuk kegiatan lain.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('peminjaman_lab', [
+            'id'                 => $peminjaman->id,
+            'status'             => 'ditolak',
+            'catatan_penolakan'  => 'Jadwal lab sudah digunakan untuk kegiatan lain.',
+        ]);
+    }
+
+    public function test_admin_tolak_peminjaman_gagal_tanpa_catatan_penolakan(): void
+    {
+        $admin      = $this->makeAdmin();
+        $peminjaman = PeminjamanLab::factory()->create(['status' => 'menunggu']);
+        $this->actingAs($admin);
+
+        $this->post(route('admin.peminjaman-lab.tolak', $peminjaman), [
+            'catatan_penolakan' => '',
+        ])->assertSessionHasErrors(['catatan_penolakan']);
 
         $this->assertDatabaseHas('peminjaman_lab', [
             'id'     => $peminjaman->id,
-            'status' => 'ditolak',
+            'status' => 'menunggu',
         ]);
     }
 
@@ -309,9 +306,6 @@ class PeminjamanLabTest extends TestCase
         ]);
     }
 
-    // ─────────────────────────────────────────────────────────────
-    // KEPALA LAB
-    // ─────────────────────────────────────────────────────────────
 
     public function test_kepala_lab_bisa_lihat_daftar_peminjaman(): void
     {
@@ -347,11 +341,30 @@ class PeminjamanLabTest extends TestCase
         $peminjaman = PeminjamanLab::factory()->create(['status' => 'diverifikasi']);
         $this->actingAs($kepala);
 
-        $this->post(route('kepala_lab.peminjaman-lab.tolak', $peminjaman))->assertRedirect();
+        $this->post(route('kepala_lab.peminjaman-lab.tolak', $peminjaman), [
+            'catatan_penolakan' => 'Kepala lab tidak menyetujui penggunaan ruangan pada jam tersebut.',
+        ])->assertRedirect();
+
+        $this->assertDatabaseHas('peminjaman_lab', [
+            'id'                 => $peminjaman->id,
+            'status'             => 'ditolak',
+            'catatan_penolakan'  => 'Kepala lab tidak menyetujui penggunaan ruangan pada jam tersebut.',
+        ]);
+    }
+
+    public function test_kepala_lab_tolak_peminjaman_gagal_tanpa_catatan_penolakan(): void
+    {
+        $kepala     = $this->makeKepalaLab();
+        $peminjaman = PeminjamanLab::factory()->create(['status' => 'diverifikasi']);
+        $this->actingAs($kepala);
+
+        $this->post(route('kepala_lab.peminjaman-lab.tolak', $peminjaman), [
+            'catatan_penolakan' => '',
+        ])->assertSessionHasErrors(['catatan_penolakan']);
 
         $this->assertDatabaseHas('peminjaman_lab', [
             'id'     => $peminjaman->id,
-            'status' => 'ditolak',
+            'status' => 'diverifikasi',
         ]);
     }
 

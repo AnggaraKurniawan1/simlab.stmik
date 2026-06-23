@@ -9,11 +9,6 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * Feature: Profil — edit dan update profil untuk semua role.
- * Mencakup: edit profil, update (nama, foto, tanda tangan), hapus akun,
- * dan auto-update profile_completed setelah profil mahasiswa dilengkapi.
- */
 class ProfileFeatureTest extends TestCase
 {
     use RefreshDatabase;
@@ -25,14 +20,12 @@ class ProfileFeatureTest extends TestCase
         Storage::fake('public');
     }
 
-    // ── Akses Halaman Edit ────────────────────────────────────────
 
     public function test_semua_role_bisa_akses_halaman_edit_profil(): void
     {
         $roles = ['mahasiswa', 'dosen', 'admin', 'kepala_lab'];
 
         foreach ($roles as $role) {
-            /** @var User $user */
             $user = User::factory()->create([
                 'role'              => $role,
                 'profile_completed' => true,
@@ -48,11 +41,9 @@ class ProfileFeatureTest extends TestCase
         $this->get(route('profile.edit'))->assertRedirect(route('login'));
     }
 
-    // ── Update Nama ───────────────────────────────────────────────
 
     public function test_user_berhasil_update_nama(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'dosen']);
         $this->actingAs($user);
 
@@ -68,11 +59,9 @@ class ProfileFeatureTest extends TestCase
         ]);
     }
 
-    // ── Update Foto Profil ────────────────────────────────────────
 
     public function test_user_berhasil_upload_foto_profil(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'mahasiswa', 'profile_completed' => true]);
         $this->actingAs($user);
 
@@ -89,11 +78,9 @@ class ProfileFeatureTest extends TestCase
         ]);
     }
 
-    // ── Update Tanda Tangan (hanya kepala_lab) ────────────────────
 
     public function test_kepala_lab_berhasil_upload_tanda_tangan(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'kepala_lab']);
         $this->actingAs($user);
 
@@ -110,11 +97,9 @@ class ProfileFeatureTest extends TestCase
         ]);
     }
 
-    // ── Validasi Update ───────────────────────────────────────────
 
     public function test_update_gagal_tanpa_nama(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'dosen']);
         $this->actingAs($user);
 
@@ -125,7 +110,6 @@ class ProfileFeatureTest extends TestCase
 
     public function test_update_gagal_tanpa_email(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'dosen']);
         $this->actingAs($user);
 
@@ -136,7 +120,6 @@ class ProfileFeatureTest extends TestCase
 
     public function test_update_gagal_jika_domain_email_tidak_lengkap(): void
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'mahasiswa']);
         $emailSebelumnya = $user->email;
         $this->actingAs($user);
@@ -149,11 +132,9 @@ class ProfileFeatureTest extends TestCase
         $this->assertSame($emailSebelumnya, $user->refresh()->email);
     }
 
-    // ── profile_completed Auto-Update (Mahasiswa) ─────────────────
 
     public function test_profile_completed_diupdate_setelah_lengkapi_profil_mahasiswa(): void
     {
-        /** @var User $user */
         $user = User::factory()->create([
             'role'              => 'mahasiswa',
             'profile_completed' => false,
@@ -177,11 +158,9 @@ class ProfileFeatureTest extends TestCase
         ]);
     }
 
-    // ── Hapus Akun ────────────────────────────────────────────────
 
     public function test_user_berhasil_hapus_akun_dengan_password_benar(): void
     {
-        /** @var User $user */
         $user = User::factory()->create([
             'role'     => 'dosen',
             'password' => bcrypt('password'),
@@ -198,7 +177,6 @@ class ProfileFeatureTest extends TestCase
 
     public function test_hapus_akun_gagal_dengan_password_salah(): void
     {
-        /** @var User $user */
         $user = User::factory()->create([
             'role'     => 'dosen',
             'password' => bcrypt('password'),

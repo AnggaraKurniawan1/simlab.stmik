@@ -74,7 +74,6 @@ function hapusRuangan(id) {
       <i class="fa fa-check-circle"></i> {{ $page.props.flash.success }}
     </div>
 
-    <!-- TABLE -->
     <div class="card">
       <div class="card-body" style="padding:0">
         <div v-if="ruangans.length === 0" style="padding:48px;text-align:center">
@@ -122,7 +121,6 @@ function hapusRuangan(id) {
       </div>
     </div>
 
-    <!-- MODAL -->
     <div v-if="showModal" style="position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:1000;display:flex;align-items:center;justify-content:center;padding:20px" @click.self="showModal = false">
       <div style="background:#fff;border-radius:16px;width:100%;max-width:500px;box-shadow:0 25px 60px rgba(0,0,0,.2)">
         <div style="display:flex;align-items:center;justify-content:space-between;padding:20px 24px;border-bottom:1px solid #f1f5f9">

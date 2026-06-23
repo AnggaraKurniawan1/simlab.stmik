@@ -10,11 +10,6 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
-/**
- * Feature: Modul — upload dan hapus modul oleh Dosen.
- * Dosen hanya bisa hapus modul milik sendiri.
- * Role lain diblokir dari route modul dosen.
- */
 class ModulFeatureTest extends TestCase
 {
     use RefreshDatabase;
@@ -28,12 +23,10 @@ class ModulFeatureTest extends TestCase
 
     private function makeDosen(): User
     {
-        /** @var User $user */
         $user = User::factory()->create(['role' => 'dosen']);
         return $user;
     }
 
-    // ── Akses ─────────────────────────────────────────────────────
 
     public function test_dosen_bisa_akses_halaman_modul(): void
     {
@@ -44,7 +37,6 @@ class ModulFeatureTest extends TestCase
 
     public function test_mahasiswa_diblokir_dari_halaman_modul_dosen(): void
     {
-        /** @var User $mahasiswa */
         $mahasiswa = User::factory()->create(['role' => 'mahasiswa', 'profile_completed' => true]);
         $this->actingAs($mahasiswa);
 
@@ -53,14 +45,12 @@ class ModulFeatureTest extends TestCase
 
     public function test_admin_diblokir_dari_halaman_modul_dosen(): void
     {
-        /** @var User $admin */
         $admin = User::factory()->create(['role' => 'admin']);
         $this->actingAs($admin);
 
         $this->get(route('dosen.modul.index'))->assertForbidden();
     }
 
-    // ── Upload Modul ──────────────────────────────────────────────
  
     public function test_dosen_berhasil_upload_modul(): void
     {
@@ -104,7 +94,6 @@ class ModulFeatureTest extends TestCase
         ])->assertSessionHasErrors(['file']);
     }
  
-    // ── Hapus Modul (milik sendiri) ───────────────────────────────
  
     public function test_dosen_berhasil_hapus_modul_milik_sendiri(): void
     {
@@ -124,7 +113,6 @@ class ModulFeatureTest extends TestCase
         $this->assertDatabaseMissing('moduls', ['id' => $modul->id]);
     }
  
-    // ── Tidak Bisa Hapus Milik Dosen Lain ────────────────────────
  
     public function test_dosen_tidak_bisa_hapus_modul_milik_dosen_lain(): void
     {

@@ -1,5 +1,4 @@
 <?php
-// Creates kategori column in beritas table
 $host = '127.0.0.1';
 $db = 'lab_management';
 $user = 'root';
@@ -8,7 +7,6 @@ try {
     $pdo = new PDO("mysql:host=$host;dbname=$db;charset=utf8", $user, $pass);
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);
 
-    // Add kategori column if not exists
     $cols = $pdo->query("SHOW COLUMNS FROM `beritas` LIKE 'kategori'")->fetchAll();
     if (empty($cols)) {
         $pdo->exec("ALTER TABLE `beritas` ADD COLUMN `kategori` VARCHAR(50) NULL AFTER `judul`");
@@ -17,7 +15,6 @@ try {
         echo "<p style='color:blue'>ℹ Kolom kategori sudah ada.</p>";
     }
 
-    // Add ringkasan column if not exists
     $cols2 = $pdo->query("SHOW COLUMNS FROM `beritas` LIKE 'ringkasan'")->fetchAll();
     if (empty($cols2)) {
         $pdo->exec("ALTER TABLE `beritas` ADD COLUMN `ringkasan` VARCHAR(255) NULL AFTER `kategori`");

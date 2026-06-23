@@ -277,7 +277,6 @@
     <div class="page">
         <div class="content">
 
-            <!-- KOP SURAT -->
             <div class="kop">
                 <img src="{{ asset('images/stmik-logo.png') }}" alt="Logo STMIK" class="kop-logo">
                 <div class="kop-teks">
@@ -291,7 +290,6 @@
                 </div>
             </div>
 
-            <!-- JUDUL -->
             <div class="judul-surat">
                 <div class="j1">Surat Keterangan Bebas Laboratorium</div>
                 <div class="j2">Nomor: {{ sprintf('STMIK/%04d/Lab/Bebas/%d', $surat->id, now()->year) }}</div>
@@ -336,7 +334,6 @@
                 Surat keterangan ini diberikan untuk dapat dipergunakan sebagaimana mestinya.
             </p>
 
-            <!-- TANDA TANGAN -->
             <div class="ttd-wrap">
                 <div class="ttd-box">
                     <div class="tgl">Samarinda, {{ ($surat->tanggal_disetujui ?? now())->isoFormat('D MMMM YYYY') }}</div>
@@ -352,7 +349,6 @@
                 </div>
             </div>
 
-            <!-- TEMBUSAN -->
             <div class="tembusan">
                 <strong>Tembusan:</strong>
                 <ol style="margin-left:18px;margin-top:3px">

@@ -64,7 +64,6 @@ function getGradeInfo(nilai) {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- DETAIL + PENILAIAN -->
       <div>
         <div class="card" style="margin-bottom:16px" :style="`border-left:4px solid ${getStatusConfig(pendaftaran.status).dot}`">
           <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
@@ -126,7 +125,6 @@ function getGradeInfo(nilai) {
           </div>
         </div>
 
-        <!-- FORM PENILAIAN -->
         <div v-if="pendaftaran.status === 'diverifikasi'" class="card" style="border-left:4px solid #f59e0b">
           <div class="card-header" style="background:linear-gradient(135deg,rgba(245,158,11,.05),transparent)">
             <h3><i class="fa fa-clipboard-check" style="color:#d97706;margin-right:8px"></i>Berikan Penilaian</h3>
@@ -139,7 +137,6 @@ function getGradeInfo(nilai) {
             </div>
             
             <form @submit.prevent="submitNilai">
-              <!-- NILAI -->
               <div style="margin-bottom:18px">
                 <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:8px">
                   Nilai (0 - 100) <span style="color:#ef4444">*</span>
@@ -169,7 +166,6 @@ function getGradeInfo(nilai) {
                 </div>
               </div>
               
-              <!-- STATUS -->
               <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px">
                 <label style="display:flex;align-items:center;gap:10px;cursor:pointer;padding:16px;border-radius:12px;border:2px solid #e2e8f0;background:#fff;transition:all .2s"
                   :style="form.status === 'lulus' ? 'border-color:#16a34a;background:#f0fdf4' : ''"
@@ -193,7 +189,6 @@ function getGradeInfo(nilai) {
                 </label>
               </div>
               
-              <!-- CATATAN -->
               <div style="margin-bottom:20px">
                 <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
                   Catatan <span style="font-size:11px;font-weight:400;color:#94a3b8">(opsional)</span>
@@ -230,7 +225,6 @@ function getGradeInfo(nilai) {
         </div>
       </div>
 
-      <!-- SIDEBAR -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">

@@ -1,12 +1,4 @@
 <script setup>
-/**
- * Auth/Login.vue — Inertia version
- * Perbedaan dari SPA:
- *   - RouterLink → Link from @inertiajs/vue3
- *   - useRouter() → router() from @inertiajs/vue3
- *   - axios.post → useForm() from @inertiajs/vue3
- *   - Tidak ada useAuthStore
- */
 import { Link, useForm, router } from '@inertiajs/vue3'
 import GuestLayout from './GuestLayout.vue'
 

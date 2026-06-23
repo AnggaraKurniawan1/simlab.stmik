@@ -109,7 +109,7 @@ const orderMap = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 
 
           <div v-if="peminjaman.surat_keterangan" style="margin-top:20px;padding:16px;background:#f8fafc;border-radius:10px;border:1px solid #e2e8f0">
             <p style="font-size:13px;font-weight:600;color:#374151;margin-bottom:10px"><i class="fa fa-paperclip" style="color:#f59e0b;margin-right:6px"></i>Surat Keterangan Terlampir</p>
-            <a :href="`/storage-public/${peminjaman.surat_keterangan}`" target="_blank"
+            <a :href="`/files/${peminjaman.surat_keterangan}`" target="_blank"
               style="display:inline-flex;align-items:center;gap:8px;padding:9px 18px;background:linear-gradient(135deg,#f59e0b,#d97706);color:#fff;border-radius:8px;text-decoration:none;font-size:13px;font-weight:600">
               <i class="fa fa-eye"></i> Lihat Dokumen
             </a>
@@ -128,6 +128,10 @@ const orderMap = { 'menunggu': 0, 'diverifikasi': 1, 'disetujui': 2, 'ditolak': 
                 <i class="fa fa-times" style="color:#be123c"></i>
               </div>
               <p style="font-size:14px;font-weight:700;color:#be123c">Peminjaman Ditolak</p>
+              <div v-if="peminjaman.catatan_penolakan" style="margin-top:10px;padding:10px 12px;background:#fff;border:1px solid #fecdd3;border-radius:8px;text-align:left">
+                <p style="font-size:12px;font-weight:700;color:#be123c;margin-bottom:4px">Alasan Penolakan</p>
+                <p style="font-size:12px;color:#475569;line-height:1.6;margin:0">{{ peminjaman.catatan_penolakan }}</p>
+              </div>
               <p style="font-size:12px;color:#64748b;margin-top:4px">Silakan ajukan permohonan baru jika diperlukan.</p>
             </div>
 

@@ -1,12 +1,10 @@
 <?php
-// 1. Truncate cetak.blade.php – keep only first 398 lines (removes duplicate old designs)
 $cetak = __DIR__ . '/../resources/views/mahasiswa/sertifikasi/cetak.blade.php';
 $lines = file($cetak);
 echo 'cetak.blade.php total lines: ' . count($lines) . '<br>';
 file_put_contents($cetak, implode('', array_slice($lines, 0, 398)));
 echo 'Trimmed to 398 lines.<br>';
 
-// 2. Create sertifikat views directory + verifikasi view
 $dir = __DIR__ . '/../resources/views/sertifikat';
 if (!is_dir($dir)) mkdir($dir, 0755, true);
 

@@ -21,8 +21,6 @@ class User extends Authenticatable
         'password' => 'hashed',
     ];
 
-    // --- Role Helper Methods ---
-
     public function isMahasiswa(): bool
     {
         return $this->role === 'mahasiswa';

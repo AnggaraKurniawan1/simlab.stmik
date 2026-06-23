@@ -339,7 +339,6 @@ function submitForm() {
         </div>
       </div>
 
-      <!-- PREVIEW -->
       <div>
         <div class="card">
           <div class="card-header">

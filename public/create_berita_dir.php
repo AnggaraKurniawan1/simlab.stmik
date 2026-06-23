@@ -1,5 +1,4 @@
 <?php
-// Helper: create missing view directories
 $dirs = [
     'C:/xampp/htdocs/lab-management-system/resources/views/admin/berita',
 ];

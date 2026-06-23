@@ -77,7 +77,6 @@ function submit() {
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 320px;gap:24px;align-items:start">
-      <!-- FORM CARD -->
       <div class="card">
         <div class="card-header">
           <h3><i class="fa fa-door-open" style="color:#f59e0b;margin-right:8px"></i>Form Peminjaman Ruangan Lab</h3>
@@ -91,7 +90,6 @@ function submit() {
           </div>
 
           <form @submit.prevent="submit">
-            <!-- Ruangan -->
             <div style="margin-bottom:20px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
                 Ruangan <span style="color:#ef4444">*</span>
@@ -106,7 +104,6 @@ function submit() {
               <p v-if="form.errors.ruangan" style="color:#ef4444;font-size:12px;margin-top:5px"><i class="fa fa-exclamation-circle"></i> {{ form.errors.ruangan }}</p>
             </div>
 
-            <!-- Tanggal -->
             <div style="margin-bottom:20px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
                 Tanggal Pinjam <span style="color:#ef4444">*</span>
@@ -118,7 +115,6 @@ function submit() {
               <p v-if="form.errors.tanggal_pinjam" style="color:#ef4444;font-size:12px;margin-top:5px"><i class="fa fa-exclamation-circle"></i> {{ form.errors.tanggal_pinjam }}</p>
             </div>
 
-            <!-- Jam Mulai & Selesai -->
             <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px">
               <div>
                 <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
@@ -142,7 +138,6 @@ function submit() {
               </div>
             </div>
 
-            <!-- Keperluan -->
             <div style="margin-bottom:20px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
                 Keperluan / Tujuan <span style="color:#ef4444">*</span>
@@ -155,7 +150,6 @@ function submit() {
               <p v-if="form.errors.keperluan" style="color:#ef4444;font-size:12px;margin-top:5px"><i class="fa fa-exclamation-circle"></i> {{ form.errors.keperluan }}</p>
             </div>
 
-            <!-- Surat Keterangan -->
             <div style="margin-bottom:24px">
               <label style="display:block;font-size:13px;font-weight:600;color:#374151;margin-bottom:6px">
                 Surat Keterangan <span style="color:#94a3b8;font-weight:400">(Opsional — PDF/JPG/PNG, maks. 2MB)</span>
@@ -194,7 +188,6 @@ function submit() {
         </div>
       </div>
 
-      <!-- SIDEBAR INFO -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">
@@ -234,7 +227,6 @@ function submit() {
           </div>
         </div>
 
-        <!-- Jadwal Terpakai Sidebar -->
         <div v-if="form.ruangan && form.tanggal_pinjam" class="card" style="margin-top:16px">
           <div class="card-header" style="background:#fff1f2;border-bottom:1px solid #ffe4e6;border-radius:12px 12px 0 0">
             <h3 style="color:#be123c"><i class="fa fa-calendar-times" style="margin-right:8px"></i>Jadwal Terpakai</h3>

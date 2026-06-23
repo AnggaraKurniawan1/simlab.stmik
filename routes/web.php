@@ -30,7 +30,6 @@ use App\Http\Controllers\StoredFileController;
 use Illuminate\Support\Facades\Route;
 
 use Inertia\Inertia;
-// ─── PUBLIC SERTIFIKAT VERIFIKASI ────────────────────────────
 Route::get('/verifikasi-sertifikat/{id}', [SertifikatController::class, 'verifikasi'])
     ->name('sertifikat.verifikasi');
 
@@ -56,23 +55,19 @@ Route::get('/dashboard', function () {
     return redirect()->to(request()->user()->getDashboardRoute());
 })->middleware('auth')->name('dashboard');
 
-// ─── FILE SERVE (no symlink needed) ──────────────────────────
 Route::get('/files/{path}', [StoredFileController::class, 'servePrivate'])
     ->where('path', '.*')
     ->middleware('auth')
     ->name('files.serve');
 
-// ─── PUBLIC FILE SERVE (gambar publik: skema, berita, struktur, dll) ──────────────────────────
 Route::get('/storage-public/{path}', [StoredFileController::class, 'servePublic'])
     ->where('path', '.*')
     ->name('storage.public');
 
-// ─── MAHASISWA ───────────────────────────────────────────────
 Route::middleware(['auth', 'verified', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\MahasiswaDashboardController::class, 'index'])
         ->name('dashboard');
 
-    // Routes yang memerlukan profil lengkap (dengan middleware ProfileCompletionMiddleware)
     Route::middleware(['profile-completion', \App\Http\Middleware\HandleInertiaRequests::class])->group(function () {
         Route::get('/sertifikasi', [MahasiswaSertifikasiController::class, 'index'])->name('sertifikasi.index');
         Route::get('/sertifikasi/riwayat', [MahasiswaSertifikasiController::class, 'riwayat'])->name('sertifikasi.riwayat');
@@ -98,7 +93,6 @@ Route::middleware(['auth', 'verified', 'role:mahasiswa'])->prefix('mahasiswa')->
     });
 });
 
-// ─── DOSEN ───────────────────────────────────────────────────
 Route::middleware(['auth', 'verified', 'role:dosen'])->prefix('dosen')->name('dosen.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\DosenDashboardController::class, 'index'])
         ->name('dashboard');
@@ -119,7 +113,6 @@ Route::middleware(['auth', 'verified', 'role:dosen'])->prefix('dosen')->name('do
     Route::get('/izin-penelitian/{izinPenelitian}/cetak', [DosenIzinPenelitianController::class, 'cetak'])->name('izin-penelitian.cetak');
 });
 
-// ─── ADMIN ───────────────────────────────────────────────────
 Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\AdminDashboardController::class, 'index'])
         ->name('dashboard');
@@ -171,13 +164,11 @@ Route::middleware(['auth', 'verified', 'role:admin'])->prefix('admin')->name('ad
     Route::delete('/program-studi/{program_studi}', [AdminProgramStudiController::class, 'destroy'])->name('program-studi.destroy');
 });
 
-// ─── BERITA (admin + kepala_lab) ─────────────────────────────
 Route::middleware(['auth', 'verified', 'role:admin,kepala_lab'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('/berita', AdminBeritaController::class)
         ->parameters(['berita' => 'berita']);
 });
 
-// ─── STRUKTUR ORGANISASI (admin + kepala_lab) ────────────────
 Route::middleware(['auth', 'verified', 'role:admin,kepala_lab'])->prefix('kepala_lab')->name('kepala_lab.')->group(function () {
     Route::get('/struktur', [KepalaLabStrukturController::class, 'index'])->name('struktur.index');
     Route::post('/struktur', [KepalaLabStrukturController::class, 'store'])->name('struktur.store');
@@ -185,7 +176,6 @@ Route::middleware(['auth', 'verified', 'role:admin,kepala_lab'])->prefix('kepala
     Route::delete('/struktur/{struktur}', [KepalaLabStrukturController::class, 'destroy'])->name('struktur.destroy');
 });
 
-// ─── KEPALA LAB ──────────────────────────────────────────────
 Route::middleware(['auth', 'verified', 'role:kepala_lab'])->prefix('kepala_lab')->name('kepala_lab.')->group(function () {
     Route::get('/dashboard', [\App\Http\Controllers\KepalaLabDashboardController::class, 'index'])
         ->name('dashboard');
@@ -206,7 +196,6 @@ Route::middleware(['auth', 'verified', 'role:kepala_lab'])->prefix('kepala_lab')
     Route::get('/surat-bebas-lab/{surat}/cetak', [KepalaLabSuratBebasLabController::class, 'cetak'])->name('surat-bebas-lab.cetak');
 });
 
-// ─── PROFILE (all authenticated) ─────────────────────────────
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
@@ -216,7 +205,6 @@ Route::middleware('auth')->group(function () {
 
 require __DIR__ . '/auth.php';
 
-// ─── FALLBACK ROUTE ─────────────────────────────────────
 Route::fallback(function () {
     return redirect('/');
 });

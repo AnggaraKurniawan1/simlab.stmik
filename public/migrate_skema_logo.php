@@ -1,5 +1,4 @@
 <?php
-// Run once at: http://127.0.0.1:8000/migrate_skema_logo.php
 try {
     $pdo = new PDO('mysql:host=127.0.0.1;port=3306;dbname=lab_management', 'root', '');
     $pdo->setAttribute(PDO::ATTR_ERRMODE, PDO::ERRMODE_EXCEPTION);

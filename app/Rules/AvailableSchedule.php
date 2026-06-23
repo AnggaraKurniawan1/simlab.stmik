@@ -1,6 +1,6 @@
 <?php
 
-namespace App;
+namespace App\Rules;
 
 use App\Models\PeminjamanLab;
 use Closure;

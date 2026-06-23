@@ -36,8 +36,6 @@ class DosenModulController extends Controller
             'file_path'   => $path,
         ]);
 
-        // wantsJson removed
-
         return back()->with('success', 'Modul berhasil diunggah.');
     }
 
@@ -47,8 +45,6 @@ class DosenModulController extends Controller
         Storage::disk('public')->delete($modul->file_path);
         $modul->delete();
         
-        // wantsJson removed
-
         return back()->with('success', 'Modul berhasil dihapus.');
     }
 }

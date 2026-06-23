@@ -16,7 +16,7 @@ const props = defineProps({
     <p class="page-sub">Kelola semua permohonan dan data layanan laboratorium.</p>
 
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:20px;margin-bottom:24px">
-      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);border-bottom:4px solid #4f46e5;display:flex;align-items:center;gap:16px">
+      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;align-items:center;gap:16px">
         <div style="width:50px;height:50px;border-radius:12px;background:rgba(79,70,229,.1);color:#4f46e5;display:flex;align-items:center;justify-content:center;font-size:24px">
           <i class="fa fa-certificate"></i>
         </div>
@@ -26,7 +26,7 @@ const props = defineProps({
         </div>
       </div>
       
-      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);border-bottom:4px solid #06b6d4;display:flex;align-items:center;gap:16px">
+      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;align-items:center;gap:16px">
         <div style="width:50px;height:50px;border-radius:12px;background:rgba(6,182,212,.1);color:#06b6d4;display:flex;align-items:center;justify-content:center;font-size:24px">
           <i class="fa fa-microscope"></i>
         </div>
@@ -36,7 +36,7 @@ const props = defineProps({
         </div>
       </div>
 
-      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);border-bottom:4px solid #f59e0b;display:flex;align-items:center;gap:16px">
+      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;align-items:center;gap:16px">
         <div style="width:50px;height:50px;border-radius:12px;background:rgba(245,158,11,.1);color:#f59e0b;display:flex;align-items:center;justify-content:center;font-size:24px">
           <i class="fa fa-school"></i>
         </div>
@@ -46,7 +46,7 @@ const props = defineProps({
         </div>
       </div>
 
-      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);border-bottom:4px solid #ef4444;display:flex;align-items:center;gap:16px">
+      <div style="background:#fff;border-radius:16px;padding:20px;box-shadow:0 2px 12px rgba(0,0,0,.05);display:flex;align-items:center;gap:16px">
         <div style="width:50px;height:50px;border-radius:12px;background:rgba(239,68,68,.1);color:#ef4444;display:flex;align-items:center;justify-content:center;font-size:24px">
           <i class="fa fa-file-alt"></i>
         </div>

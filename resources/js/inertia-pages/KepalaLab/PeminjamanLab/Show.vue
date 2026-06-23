@@ -7,6 +7,9 @@ const props = defineProps({
 })
 
 const formAction = useForm({})
+const rejectForm = useForm({
+  catatan_penolakan: ''
+})
 
 function setujui() {
   if (!confirm('Yakin ingin menyetujui peminjaman ini?')) return
@@ -17,7 +20,8 @@ function setujui() {
 
 function tolak() {
   if (!confirm('Yakin ingin menolak permohonan ini?')) return
-  formAction.post(`/kepala_lab/peminjaman-lab/${props.peminjaman.id}/tolak`, {
+
+  rejectForm.post(`/kepala_lab/peminjaman-lab/${props.peminjaman.id}/tolak`, {
     preserveScroll: true
   })
 }
@@ -106,10 +110,14 @@ function getStatusConfig(status) {
               <i class="fa fa-eye"></i> Buka Dokumen
             </a>
           </div>
+
+          <div v-if="peminjaman.catatan_penolakan" style="margin:16px 16px 0;padding:14px 16px;background:#fff1f2;border:1px solid #fda4af;border-radius:10px;border-left:4px solid #ef4444">
+            <p style="font-size:13px;font-weight:700;color:#be123c;margin-bottom:6px"><i class="fa fa-comment" style="margin-right:6px"></i>Alasan Penolakan</p>
+            <p style="font-size:14px;color:#475569;line-height:1.7;margin:0">{{ peminjaman.catatan_penolakan }}</p>
+          </div>
         </div>
       </div>
 
-      <!-- Aksi -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -119,18 +127,25 @@ function getStatusConfig(status) {
             <div v-if="peminjaman.status === 'diverifikasi'">
               <p style="font-size:13px;color:#64748b;margin-bottom:16px;line-height:1.6">Permohonan ini telah diverifikasi admin dan menunggu keputusan Anda.</p>
               
-              <button @click="setujui" :disabled="formAction.processing"
+              <button @click="setujui" :disabled="formAction.processing || rejectForm.processing"
                 style="width:100%;margin-bottom:10px;padding:12px;border-radius:10px;background:linear-gradient(135deg,#16a34a,#15803d);color:#fff;font-size:14px;font-weight:700;font-family:inherit;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;box-shadow:0 4px 14px rgba(22,163,74,.3)"
-                :style="formAction.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
+                :style="formAction.processing || rejectForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
                 <i v-if="formAction.processing" class="fa fa-spinner fa-spin"></i>
                 <i v-else class="fa fa-check"></i> 
                 Setujui Peminjaman
               </button>
+
+              <div style="margin:12px 0 10px">
+                <label style="display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px">Alasan Penolakan</label>
+                <p v-if="rejectForm.errors.catatan_penolakan" style="color:#ef4444;font-size:12px;margin:0 0 6px 0">{{ rejectForm.errors.catatan_penolakan }}</p>
+                <textarea v-model="rejectForm.catatan_penolakan" rows="3" maxlength="500" placeholder="Jelaskan alasan penolakan..." required
+                  style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px;line-height:1.5;resize:vertical"></textarea>
+              </div>
               
-              <button @click="tolak" :disabled="formAction.processing"
+              <button @click="tolak" :disabled="formAction.processing || rejectForm.processing"
                 style="width:100%;padding:12px;border-radius:10px;background:#fff1f2;border:1.5px solid #fda4af;color:#be123c;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"
-                :style="formAction.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
-                <i v-if="formAction.processing" class="fa fa-spinner fa-spin"></i>
+                :style="formAction.processing || rejectForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
+                <i v-if="rejectForm.processing" class="fa fa-spinner fa-spin"></i>
                 <i v-else class="fa fa-times"></i> 
                 Tolak Peminjaman
               </button>
@@ -145,6 +160,7 @@ function getStatusConfig(status) {
             <div v-else-if="peminjaman.status === 'ditolak'" style="background:#fff1f2;border:1px solid #fda4af;border-radius:10px;padding:20px;text-align:center">
               <i class="fa fa-times-circle" style="font-size:32px;color:#ef4444;display:block;margin-bottom:10px"></i>
               <p style="font-size:15px;font-weight:700;color:#be123c">Ditolak</p>
+              <p v-if="peminjaman.catatan_penolakan" style="font-size:12px;color:#64748b;margin-top:8px;line-height:1.6;text-align:left">{{ peminjaman.catatan_penolakan }}</p>
             </div>
 
             <div v-else style="background:#fffbeb;border:1px solid #fde68a;border-radius:10px;padding:14px;text-align:center">

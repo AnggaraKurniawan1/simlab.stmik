@@ -59,7 +59,6 @@ function getStatusConfig(status) {
       <i class="fa fa-check-circle"></i> {{ $page.props.flash.success }}
     </div>
 
-    <!-- STATS -->
     <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
       <div class="card">
         <div class="card-body" style="padding:16px 20px;display:flex;align-items:center;gap:16px">
@@ -107,7 +106,6 @@ function getStatusConfig(status) {
       </div>
     </div>
 
-    <!-- FILTER -->
     <div class="card" style="margin-bottom:20px">
       <div class="card-body" style="padding:14px 20px">
         <form @submit.prevent="applyFilter" style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">
@@ -130,7 +128,6 @@ function getStatusConfig(status) {
       </div>
     </div>
 
-    <!-- TABLE -->
     <div class="card">
       <div class="card-header">
         <h3><i class="fa fa-trophy" style="color:#f59e0b;margin-right:8px"></i>Daftar Pendaftaran Sertifikasi</h3>

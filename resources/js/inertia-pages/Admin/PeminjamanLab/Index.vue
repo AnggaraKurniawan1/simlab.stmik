@@ -66,7 +66,6 @@ function getStatusConfig(status) {
     <p class="page-title">Manajemen Peminjaman Lab</p>
     <p class="page-sub">Verifikasi dan kelola semua permohonan peminjaman ruangan laboratorium.</p>
 
-    <!-- Filter -->
     <div class="card" style="margin-bottom:20px">
       <div class="card-body" style="padding:16px 20px">
         <div style="display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end">

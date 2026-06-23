@@ -194,7 +194,6 @@ function isPast(dateString) {
       </div>
     </div>
 
-    <!-- ADD MODAL -->
     <div v-if="showAddModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
@@ -253,7 +252,6 @@ function isPast(dateString) {
       </div>
     </div>
 
-    <!-- EDIT MODAL -->
     <div v-if="showEditModal" style="position:fixed;inset:0;background:rgba(0,0,0,.5);z-index:9999;display:flex;align-items:center;justify-content:center;padding:20px;overflow-y:auto">
       <div style="background:#fff;border-radius:20px;width:100%;max-width:480px;padding:28px;box-shadow:0 20px 60px rgba(0,0,0,.2);margin:auto">
         <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">

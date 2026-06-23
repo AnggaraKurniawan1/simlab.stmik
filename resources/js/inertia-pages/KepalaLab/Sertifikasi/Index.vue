@@ -72,7 +72,6 @@ function formatDate(dateString) {
           </table>
         </div>
         
-        <!-- Pagination -->
         <div v-if="pendaftarans.last_page > 1" style="display:flex;justify-content:center;gap:8px;padding:16px 20px;border-top:1px solid #f1f5f9">
           <Link v-for="(link, index) in pendaftarans.links" :key="index"
             :href="link.url || ''"

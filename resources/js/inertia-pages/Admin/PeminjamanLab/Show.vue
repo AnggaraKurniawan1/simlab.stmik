@@ -8,11 +8,13 @@ const props = defineProps({
 })
 
 const actionForm = useForm({})
+const rejectForm = useForm({
+  catatan_penolakan: ''
+})
 
 function action(type) {
   const actions = {
     'verifikasi': { msg: 'Verifikasi permohonan ini?', url: `/admin/peminjaman-lab/${props.peminjaman.id}/verifikasi` },
-    'tolak': { msg: 'Tolak permohonan ini?', url: `/admin/peminjaman-lab/${props.peminjaman.id}/tolak` },
     'kembali': { msg: 'Verifikasi pengembalian ruangan?', url: `/admin/peminjaman-lab/${props.peminjaman.id}/verifikasi-kembali` }
   }
 
@@ -20,6 +22,14 @@ function action(type) {
   if (!confirm(act.msg)) return
 
   actionForm.post(act.url, {
+    preserveScroll: true
+  })
+}
+
+function tolak() {
+  if (!confirm('Tolak permohonan ini?')) return
+
+  rejectForm.post(`/admin/peminjaman-lab/${props.peminjaman.id}/tolak`, {
     preserveScroll: true
   })
 }
@@ -63,7 +73,6 @@ function getStatusConfig(status) {
 
     <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
       <div>
-        <!-- Detail Card -->
         <div class="card" style="margin-bottom:20px">
           <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
             <h3><i class="fa fa-door-open" style="color:#f59e0b;margin-right:8px"></i>Detail Peminjaman</h3>
@@ -110,11 +119,15 @@ function getStatusConfig(status) {
                 <i class="fa fa-eye"></i> Buka Dokumen
               </a>
             </div>
+
+            <div v-if="peminjaman.catatan_penolakan" style="margin:16px 16px 0;padding:14px 16px;background:#fff1f2;border:1px solid #fda4af;border-radius:10px;border-left:4px solid #ef4444">
+              <p style="font-size:13px;font-weight:700;color:#be123c;margin-bottom:6px"><i class="fa fa-comment" style="margin-right:6px"></i>Alasan Penolakan</p>
+              <p style="font-size:14px;color:#475569;line-height:1.7;margin:0">{{ peminjaman.catatan_penolakan }}</p>
+            </div>
           </div>
         </div>
       </div>
 
-      <!-- Aksi -->
       <div>
         <div class="card">
           <div class="card-header">
@@ -123,16 +136,24 @@ function getStatusConfig(status) {
           <div class="card-body">
             <div v-if="peminjaman.status === 'menunggu'">
               <p style="font-size:13px;color:#64748b;margin-bottom:16px">Permohonan ini menunggu verifikasi dari admin.</p>
-              <button @click="action('verifikasi')" :disabled="actionForm.processing"
+              <button @click="action('verifikasi')" :disabled="actionForm.processing || rejectForm.processing"
                 style="width:100%;margin-bottom:10px;padding:12px;border-radius:10px;background:linear-gradient(135deg,#3b82f6,#1d4ed8);color:#fff;font-size:14px;font-weight:700;font-family:inherit;border:none;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"
-                :style="actionForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
+                :style="actionForm.processing || rejectForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
                 <i v-if="actionForm.processing" class="fa fa-spinner fa-spin"></i>
                 <i v-else class="fa fa-check"></i> Verifikasi Permohonan
               </button>
-              <button @click="action('tolak')" :disabled="actionForm.processing"
+
+              <div style="margin:12px 0 10px">
+                <label style="display:block;font-size:13px;font-weight:700;color:#334155;margin-bottom:6px">Alasan Penolakan</label>
+                <p v-if="rejectForm.errors.catatan_penolakan" style="color:#ef4444;font-size:12px;margin:0 0 6px 0">{{ rejectForm.errors.catatan_penolakan }}</p>
+                <textarea v-model="rejectForm.catatan_penolakan" rows="3" maxlength="500" placeholder="Jelaskan alasan penolakan..." required
+                  style="width:100%;padding:10px 12px;border:1.5px solid #e2e8f0;border-radius:10px;font-family:inherit;font-size:13px;line-height:1.5;resize:vertical"></textarea>
+              </div>
+
+              <button @click="tolak" :disabled="actionForm.processing || rejectForm.processing"
                 style="width:100%;padding:12px;border-radius:10px;background:#fff1f2;border:1.5px solid #fda4af;color:#be123c;font-size:14px;font-weight:700;font-family:inherit;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px"
-                :style="actionForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
-                <i v-if="actionForm.processing" class="fa fa-spinner fa-spin"></i>
+                :style="actionForm.processing || rejectForm.processing ? 'opacity:0.7;cursor:not-allowed' : ''">
+                <i v-if="rejectForm.processing" class="fa fa-spinner fa-spin"></i>
                 <i v-else class="fa fa-times"></i> Tolak
               </button>
             </div>
@@ -170,6 +191,7 @@ function getStatusConfig(status) {
             <div v-else style="background:#fff1f2;border:1px solid #fda4af;border-radius:10px;padding:14px;text-align:center">
               <i class="fa fa-times-circle" style="font-size:28px;color:#ef4444;display:block;margin-bottom:8px"></i>
               <p style="font-size:14px;font-weight:700;color:#be123c">Ditolak</p>
+              <p v-if="peminjaman.catatan_penolakan" style="font-size:12px;color:#64748b;margin-top:8px;line-height:1.6;text-align:left">{{ peminjaman.catatan_penolakan }}</p>
             </div>
           </div>
         </div>

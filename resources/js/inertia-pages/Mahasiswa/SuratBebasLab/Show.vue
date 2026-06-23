@@ -46,7 +46,6 @@ const orderMap = { 'menunggu': 0, 'masih_tanggungan': 0, 'diverifikasi': 1, 'dis
     </div>
 
     <div style="display:grid;grid-template-columns:1fr 300px;gap:24px;align-items:start">
-      <!-- DETAIL CARD -->
       <div class="card">
         <div class="card-header" style="display:flex;align-items:center;justify-content:space-between">
           <h3><i class="fa fa-file-alt" style="color:#0ea5e9;margin-right:8px"></i>Surat Bebas Lab #{{ surat.id }}</h3>
@@ -101,7 +100,6 @@ const orderMap = { 'menunggu': 0, 'masih_tanggungan': 0, 'diverifikasi': 1, 'dis
         </div>
       </div>
 
-      <!-- STATUS & AKSI -->
       <div>
         <div class="card" style="margin-bottom:16px">
           <div class="card-header">

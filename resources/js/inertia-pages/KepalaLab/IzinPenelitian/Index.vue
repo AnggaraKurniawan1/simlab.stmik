@@ -65,7 +65,6 @@ function getStatusConfig(status) {
     </div>
     
     <div>
-      <!-- STATS -->
       <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-bottom:24px">
         <div style="background:#fff;border-radius:14px;padding:18px 20px;border:1px solid #f1f5f9;display:flex;align-items:center;gap:14px">
           <div style="width:44px;height:44px;border-radius:12px;background:rgba(79,70,229,.1);display:flex;align-items:center;justify-content:center;flex-shrink:0">
@@ -105,7 +104,6 @@ function getStatusConfig(status) {
         </div>
       </div>
 
-      <!-- FILTER -->
       <div class="card" style="margin-bottom:20px">
         <div class="card-body" style="padding:14px 20px">
           <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -131,7 +129,6 @@ function getStatusConfig(status) {
         </div>
       </div>
 
-      <!-- TABLE -->
       <div class="card">
         <div class="card-header">
           <h3><i class="fa fa-flask" style="color:#10b981;margin-right:8px"></i>Daftar Permohonan</h3>

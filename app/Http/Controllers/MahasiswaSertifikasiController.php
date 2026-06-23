@@ -11,7 +11,6 @@ class MahasiswaSertifikasiController extends Controller
 {
     public function index(Request $request)
     {
-        // Removed `where('tanggal', '>=', today())` temporarily so existing dummy data appears
         $jadwals = JadwalSertifikasi::with('skema')->paginate(10);
         $jadwals->getCollection()->transform(function ($jadwal) {
             $jadwal->sisa_kuota = $jadwal->sisa_kuota;
@@ -68,4 +67,3 @@ class MahasiswaSertifikasiController extends Controller
     }
 
 }
-
